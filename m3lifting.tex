@@ -1,0 +1,929 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath,color}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Lifting modulo 4 and the Hankel determinants of Mahler products},pdfauthor={Guo-Niu Han}}
+
+\newcommand{\redtext}[1]{{\color{red}#1}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\vv}{\nu_2}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dg}[1]{^{\langle #1\rangle}}
+\DeclareMathOperator{\val}{val}
+\DeclareMathOperator{\ord}{ord}
+
+\newtheorem{Theorem}{Theorem}[section]
+\newtheorem{Proposition}[Theorem]{Proposition}
+\newtheorem{Lemma}[Theorem]{Lemma}
+\newtheorem{Corollary}[Theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{Example}[Theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{Remark}[Theorem]{Remark}
+\numberwithin{equation}{section}
+
+\begin{document}
+
+\title[Lifting modulo $4$ and Hankel determinants of Mahler products]
+{Lifting modulo $4$ and the Hankel determinants\\ of Mahler products}
+
+\author{Guo-Niu Han}
+\address{I.R.M.A., UMR 7501, Universit\'e de Strasbourg et CNRS,
+7 rue Ren\'e-Descartes, F-67084 Strasbourg, France}
+\email{guoniu.han@unistra.fr}
+\thanks{Draft, December 2026. The proofs have not yet been fully checked by the author; this will be done before journal
+submission.}
+
+\date{December 25, 2026}
+
+\keywords{Hankel determinant, Hankel continued fraction, Mahler function, infinite product, $2$-adic valuation,
+Stern's diatomic sequence}
+\subjclass[2020]{Primary 11B85, 11C20; Secondary 05A15, 11A55, 11T55, 15B05}
+
+\begin{abstract}
+Let $\rho$ be a polynomial with integer coefficients and constant term~$1$, and let $H_n$ be the Hankel determinants of the
+Mahler product $\prod_{k\ge0}\rho(x^{2^k})$. For many polynomials~$\rho$ the $2$-adic valuation of $H_n$ seems to be equal to $n-h$, or to
+$n-h+1$ when $n$ belongs to certain residue classes, with $h\in\{1,2\}$; in particular, no $H_n$ vanishes. We prove a criterion which decides whether such a law holds for
+all~$n$, when $\rho$ modulo~$2$ has degree at most~$2$ and a certain continued fraction modulo~$2$ is purely periodic with small exponents. The criterion is a finite
+computation in a finite algebra over the field $\F_2(y)$; it implies that the law holds for all~$n$ as soon as it holds for $n$ up to an explicit bound. The main point is that the quadratic series which occurs in the lifting modulo~$4$ takes rational
+values at the points where the residues are computed. For a given class of $\rho$ modulo~$4$, the criterion is a system of linear equations modulo~$2$ on the next binary digits
+of the coefficients of~$\rho$. We apply it to the $256$ classes modulo~$4$ of degree at most~$6$, and we give an explicit version for the polynomials $\rho\equiv1+2x^N\pmod4$, $N\ge3$.
+\end{abstract}
+
+\maketitle
+\enlargethispage{2pt}
+
+\section{Introduction}\label{sec:intro}
+
+Let $\rho(x)\in\Z[x]$ be a polynomial with $\rho(0)=1$, and let
+\begin{equation}\label{eq:G}
+G(x)=\prod_{k\ge0}\rho\bigl(x^{2^k}\bigr),\qquad\text{so that}\qquad G(x)=\rho(x)\,G(x^2),\quad G(0)=1.
+\end{equation}
+Such a series is a Mahler function~\cite{Mahler29,Nish96}, and its coefficients form a $2$-regular sequence~\cite{AS03}. For $\rho=1-x$ they are the terms of the $\pm1$ Thue--Morse sequence. For
+$\rho=1+x+x^2$, $xG(x)$ is the generating function of Stern's diatomic sequence~\cite{Stern1858,Carl64}. For a power series $F(x)=\sum_{n\ge0}f_nx^n$, the \emph{Hankel determinants} of~$F$ are
+$$
+H_n(F)=\det(f_{i+j})_{0\le i,j\le n-1}\quad(n\ge1),\qquad H_0(F)=1 .
+$$
+The determinants of many combinatorial sequences have a closed form~\cite{Kratt99,Kratt05}. Those of the series~\eqref{eq:G} usually do not; but their nonvanishing has arithmetic consequences, through the
+Pad\'e approximants of~$G$. Allouche, Peyri\`ere, Wen and Wen~\cite{APWW} proved that the Hankel determinants of the Thue--Morse sequence are nonzero, and Bugeaud~\cite{Bu11} deduced that the
+irrationality exponent of the Thue--Morse--Mahler numbers is~$2$. See~\cite{Bad,BHWY,Coons13,GWW} for further results in this direction, and \cite{p93,FH15,p113,p84,HW15,HuH19,SU26} for the Hankel determinants of other automatic
+or regular sequences.
+
+One way to prove that $H_n(G)\ne0$ is to compute the $2$-adic valuation $\vv(H_n(G))$. For the Thue--Morse sequence it is $n-1$. In~\cite{HanStern} the author considered two series for which the valuation is not a linear
+function of~$n$. One of them is the ``Stern-like'' series with $\rho=1-x^2-2x^3$, for which
+\begin{equation}\label{eq:sternlike}
+\vv(H_n(G))=n-2+[\,n\equiv0,1\!\!\pmod4\,]\qquad(n\ge2) .
+\end{equation}
+Here and below, $[\,P\,]$ is $1$ if $P$ is true and $0$ otherwise. For such a law, it is not enough to divide $H_n(G)$ by the power of~$2$ that it always contains and to compute the quotient modulo~$2$: the proof
+in~\cite{HanStern} computes determinants modulo~$4$; this is the \emph{lifting method}. Experiments show that laws of this kind hold for many polynomials~$\rho$. In~\cite{HanMahler}
+they were first proved for a number of classes of $\rho$ modulo~$4$, each class with a separate proof for one of its members. The purpose of the present paper is to replace these proofs by one theorem. (The uniform proof given here is also included in~\cite{HanMahler}.)
+
+\subsection*{The result}
+Let $r=\bar\rho\in\F_2[x]$ be the reduction of $\rho$ modulo~$2$. We suppose that $\deg r\le2$ and put $h=1$ if $\deg r\le1$, $h=2$ if $\deg r=2$. In Section~\ref{sec:graft} we define a \emph{grafted series} $\Phi$
+such that $H_n(G)=u_n2^{n-h}H_{n-h}(\Phi)$ with $u_n$ odd. Its reduction $\bar\Phi\in\F_2[[x]]$ is quadratic over~$\F_2(x)$. We say that $\rho$ satisfies hypothesis~(H) if the Hankel continued
+fraction of $\bar\Phi$ is purely periodic, with exponents $k_j\le2$, and if a polynomial~$\mathcal V$ derived from it is suitable; the precise statement is in Section~\ref{sec:H}. The determinant $H_m(\Phi)$ is odd exactly when $m$ is one of the indices $s_j=k_0+\cdots+k_{j-1}+j$. The other
+integers $m\ge0$ are called the \emph{gaps}. The law that we study is
+\begin{equation}\label{eq:law}
+\vv\bigl(H_n(G)\bigr)=n-h+[\,n-h\text{ is a gap}\,]\qquad(n\ge h).
+\end{equation}
+
+\begin{Theorem}\label{th:main}
+Let $\rho\in\Z[x]$ with $\rho(0)=1$ and $\deg\bar\rho\le2$ satisfy hypothesis~\textup{(H)}, and let $\mathcal C$ be the finite set of its gap classes \textup{(Section~\ref{sec:H})}.
+\begin{enumerate}
+\item[(i)] For $n\ge h$ we have $\vv(H_n(G))=n-h$ if $n-h$ is not a gap, and $\vv(H_n(G))\ge n-h+1$ if $n-h$ is a gap.
+\item[(ii)] For every $c\in\mathcal C$ there are a nonzero additive polynomial $\Pi_c$ over $\F_2(y)$, which depends only on $\rho$ modulo~$4$, and an element $\Theta_c(\rho)\in\F_2(y)$, both given by explicit formulas in a finite algebra
+over $\F_2(y)$ \textup{(see~\eqref{eq:rel} and~\eqref{eq:Theta})}, with the following property. If the law~\eqref{eq:law} holds, then $\Theta_c(\rho)=0$ for every $c\in\mathcal C$. The converse is true if every $\Pi_c$ is injective on~$\F_2[[y]]$.
+\item[(iii)] For $\tau=\sum_{i\ge1}\tau_ix^i\in x\Z[x]$, the polynomial $\rho+4\tau$ satisfies~\textup{(H)}, and
+$$
+\Theta_c(\rho+4\tau)=\Theta_c(\rho)+\sum_{i\ge1}\bar\tau_i\,M_{c,i},\qquad M_{c,i}=\Theta_c(\rho+4x^i)+\Theta_c(\rho) .
+$$
+The elements $M_{c,i}\in\F_2(y)$ depend only on $\rho$ modulo~$4$.
+\end{enumerate}
+\end{Theorem}
+
+When the law~\eqref{eq:law} holds, $H_n(G)\ne0$ for every $n\ge0$. Lemma~\ref{lem:inj} gives a simple test for the injectivity of~$\Pi_c$. For a class
+modulo~$4$ whose polynomials $\Pi_c$ are injective, Theorem~\ref{th:main} says that the law holds for $\rho_0+4\tau$ if and only if the $\bar\tau_i$ satisfy a system of linear equations over~$\F_2$. The proof of~(ii) contains the only new difficulty. In the lifting method one writes $\Phi=\Gamma+2\Delta$,
+where $\Gamma$ is a quadratic series over~$\Z[x]$, and $\bar\Delta$ satisfies an Artin--Schreier equation $\Lambda+\Lambda^2=\kappa$ after a normalization, where $\kappa$ belongs to $\F_2(x,\bar\Gamma)$. The determinants modulo~$4$ are then given by a sum of
+the values of $\bar\Delta$ at the roots $\xi$ of~$\mathcal V$, and we show that $\bar\Gamma(\xi)$ is a rational function of $\xi$ and~$y$ (Proposition~\ref{prop:value}). So $\bar\Gamma$ disappears from the computation.
+
+The same fact leads to a second form of the criterion, which needs no hypothesis on~$\Pi_c$.
+
+\begin{Theorem}\label{th:finite}
+Let $\rho$ satisfy hypothesis~\textup{(H)}, and let $T$ be the period of the indices~$s_j$, that is $s_{j+p}=s_j+T$ where $p$ is the period of the H-fraction \textup{(Section~\ref{sec:per})}. There is an integer $k_0\ge0$, computed from a finite automaton attached to~$\rho$
+\textup{(Section~\ref{sec:auto})}, such that the law~\eqref{eq:law} holds for every $n\ge h$ if and only if it holds for $h\le n\le h+2^{k_0}\,T$.
+\end{Theorem}
+
+The integer $k_0$ is small. For the Stern-like series, $k_0=1$ and $T=4$: the law~\eqref{eq:sternlike} is true for all $n$ because it is true for $n\le10$. In all the examples of this paper $k_0\le8$.
+
+As a first application, we obtain at once the law for $30$ classes modulo~$4$.
+
+\begin{Theorem}\label{th:28}
+Let $\rho_*$ be one of the $30$ polynomials of Table~\ref{tab:base}. Then the law given in the same line of Table~\ref{tab:base} holds for $\rho_*$ and for every $n\ge1$. If $\tau\in x\Z[x]$ has degree at most~$8$, it holds
+for $\rho_*+4\tau$ if and only if the $\sigma_i=\bar\tau_i$ satisfy the equations over~$\F_2$ given in Table~\ref{tab:data} for its family.
+\end{Theorem}
+
+The proof is a finite computation (Section~\ref{sec:28}). For tails $\tau$ of larger degree, Theorem~\ref{th:main}(iii) gives a similar system. The restriction to degree~$8$ is only made in order to have a short table.
+
+Next we examine all classes of small degree. A class modulo~$4$ is given by a polynomial $\rho_0$ with $\rho_0(0)=1$, whose other coefficients are taken in $\{0,1,2,3\}$. There are $256$ classes with $\deg\rho_0\le6$ and $\deg\bar\rho_0\le2$.
+
+\begin{Theorem}\label{th:class}
+The $256$ classes modulo~$4$ with $\deg\rho_0\le6$ and $\deg\bar\rho_0\le2$ are of the following four types.
+\begin{enumerate}
+\item[(a)] There are gaps, and the law~\eqref{eq:law} holds for at least one $\rho\equiv\rho_0\pmod4$.
+\item[(b)] There is no gap, and $\vv(H_n(G))=n-h$ for every $\rho\equiv\rho_0\pmod4$ and every $n\ge h$.
+\item[(c)] The law~\eqref{eq:law} is false for every $\rho\equiv\rho_0\pmod4$.
+\item[(d)] The law~\eqref{eq:law} is false for every $\rho=\rho_0+4\tau$ with $\tau\in x\Z[x]$ and $\deg\tau\le40$.
+\end{enumerate}
+The numbers of classes of each type are, according to $r=\bar\rho_0$:
+\begin{center}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{l|cccc|c}
+ & $r=1$ & $r=1+x$ & $r=1+x^2$ & $r=1+x+x^2$ & total\\ \hline
+\textup{(a)} & $32$ & $30$ & $48$ & $4$ & $114$\\
+\textup{(b)} & $8$ & $8$ & $0$ & $0$ & $16$\\
+\textup{(c)} & $24$ & $23$ & $16$ & $28$ & $91$\\
+\textup{(d)} & $0$ & $3$ & $0$ & $32$ & $35$
+\end{tabular}
+\end{center}
+\end{Theorem}
+
+All the computations of this paper are done by one Sage program, \texttt{m3certificate.sage}; it is available, with its outputs, at \url{https://github.com/GuoniuHan/m3lifting}. Its output \texttt{m3certificate\_classify.out} gives a polynomial with the law for each class of type~(a). We do not know whether the restriction $\deg\tau\le40$ can be removed in~(d). For the polynomials
+$\rho\equiv1+2x^N\pmod4$ there is a completely explicit statement, for all degrees, and we give a proof without computer.
+
+\begin{Theorem}\label{th:N}
+Let $N\ge3$, let $\rho=1+2x^N+4\tau$ with $\tau=\sum_{i\ge1}\tau_ix^i\in x\Z[x]$, and put $\kappa_1=0$, $\kappa_2=\bar\tau_1+\bar\tau_2$ and $\kappa_i=\bar\tau_i$ for $i\ge3$, in~$\F_2$. For $n\ge1$ let
+\begin{equation}\label{eq:lamN}
+\lambda_n=\sum_{j\ge0,\ 2^j\mid n}\kappa_{n/2^j}\in\F_2 .
+\end{equation}
+\begin{enumerate}
+\item[(a)] For $n\ge1$ we have $\vv(H_n(G))=n-1$ if $n\equiv0,1\pmod N$, and $\vv(H_n(G))\ge n$ otherwise.
+\item[(b)] We have $\vv(H_n(G))=n$ for all $n\ge1$ with $n\equiv2$ or $n\equiv N-1\pmod N$ if and only if
+\begin{equation}\label{eq:condN}
+\lambda_2=1\qquad\text{and}\qquad\lambda_{2Nj+2}=0\quad\text{for every }j\ge1 .
+\end{equation}
+\end{enumerate}
+In particular, for $N=3$ the law $\vv(H_n(G))=n-1+[\,n\equiv2\pmod3\,]$ holds for every $n\ge1$ if and only if~\eqref{eq:condN} holds, and the same is true for $N=4$ and the law
+$\vv(H_n(G))=n-1+[\,n\equiv2,3\pmod4\,]$.
+\end{Theorem}
+
+The condition~\eqref{eq:condN} is finite, since $\lambda_{n}=\kappa_n$ for odd~$n$ and $\kappa_n=0$ for $n>\deg\tau$, $n\ne2$. For example, for $N=3$ and $\deg\tau\le8$ it reads: $\tau_1+\tau_2$ and $\tau_4+\tau_8$ are odd, $\tau_5$ and $\tau_7$ are even (these are the conditions for
+$2Nj+2=2,8,14$ and~$20$; the other ones are consequences of them or empty). For $N=4$ and $\deg\tau\le8$: $\tau_1+\tau_2$ is odd and $\tau_5$ is even.
+
+\begin{Example}\label{ex:intro}
+For $\rho=1+4x+2x^4$ we have $\kappa_2=1$ and $\kappa_i=0$ for $i\ne2$, so~\eqref{eq:condN} holds with $N=4$: $\lambda_n=1$ only for $n=2,4,8,\dots$, and among these numbers only $n=2$ is congruent to $2$ modulo~$8$. The first determinants $H_1,\dots,H_8$ are
+$$
+1,\ -2^2\cdot3,\ 2^3\cdot15,\ 2^3\cdot4181,\ -2^4\cdot35175,\ -2^6\cdot288283,\ -2^7\cdot63456789,\ 2^7\cdot494981329649 .
+$$
+\end{Example}
+
+The paper is organized as follows. Section~\ref{sec:prelim} recalls the results that we use. Theorem~\ref{th:N} is proved in Section~\ref{sec:N}; this section can be read as an introduction to the method, in a case where nothing is hidden. In
+Sections~\ref{sec:graft}--\ref{sec:proof} we prove Theorem~\ref{th:main}, and in Section~\ref{sec:auto} Theorem~\ref{th:finite}. Section~\ref{sec:ex} gives a second example by hand: a short proof of~\eqref{eq:sternlike}. Section~\ref{sec:28} contains the tables and the proofs of Theorems~\ref{th:28} and~\ref{th:class}, and
+an example related to Stern's sequence. Section~\ref{sec:rem} discusses the hypotheses.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Notation}
+A bar denotes the reduction modulo~$2$. Let $R\subset\Q$ be the ring of the rational numbers with odd denominator; the reduction modulo~$2$ or~$4$ is defined on~$R$. For a Laurent series $S=\sum_ks_kx^k$ over $\F_2$ put
+$$
+S^{[0]}=\sum_ks_{2k}x^k,\qquad S^{[1]}=\sum_ks_{2k+1}x^k,\qquad\text{so that}\quad S=(S^{[0]})^2+x\,(S^{[1]})^2 .
+$$
+The maps $S\mapsto S^{[b]}$ are additive, and $(AS^2)^{[b]}=A^{[b]}S$. They map $\F_2(x)$ to itself, since $(N/D)^{[b]}=(ND)^{[b]}/D$ for $N,D\in\F_2[x]$. For $m=2^E$ and $0\le\varepsilon<m$ put
+$$
+S\dg{\varepsilon}=\sum_ks_{mk+\varepsilon}x^k .
+$$
+If $\varepsilon=\sum_{i<E}b_i2^i$, then $S\dg\varepsilon$ is obtained from $S$ by applying $[b_0]$, then $[b_1]$, \dots, then $[b_{E-1}]$. We write $\val$ for the valuation of $\F_2((y))$ with $\val(y)=1$, extended to an algebraic closure.
+
+\subsection{Hankel continued fractions}
+The \emph{H-fraction} of a power series $F$ over a field~\cite{p94} is its unique expansion
+\begin{equation}\label{eq:hfrac}
+F(x)=\cfrac{v_0x^{k_0}}{U_1(x)-\cfrac{v_1x^{k_0+k_1+2}}{U_2(x)-\cfrac{v_2x^{k_1+k_2+2}}{U_3(x)-\cdots}}},\qquad v_j\ne0,\ U_j(0)=1,\ \deg U_{j+1}\le k_j+1 ,
+\end{equation}
+which is finite if and only if $F$ is a rational function. Put $s_j=k_0+\cdots+k_{j-1}+j$. Then $H_m(F)\ne0$ if and only if $m$ is one of the~$s_j$~\cite{p94}. Over~$\F_2$ all the $v_j$ are equal to~$1$. Conversely, any sequences $(k_j)$ and $(U_{j+1})$ with $U_{j+1}(0)=1$ and $\deg U_{j+1}\le k_j+1$ define an H-fraction over~$\F_2$.
+Let $F\in R[[x]]$ and let $U_{j+1}$, $k_j$ be the data of the H-fraction of~$\bar F$. A \emph{lift} $\Gamma$ of this H-fraction is a continued fraction~\eqref{eq:hfrac} with the same~$k_j$, with odd integers $v_j$, and with polynomials of $\Z[x]$ which have the constant term~$1$ and
+the same degree bounds, and which reduce to the $U_{j+1}$ modulo~$2$. Then $\Gamma\in\Z[[x]]$ and $\bar\Gamma=\bar F$. The convergent denominators over~$\F_2$ are the polynomials
+\begin{equation}\label{eq:Q}
+Q_{-1}=0,\qquad Q_0=1,\qquad Q_{j+1}=U_{j+1}Q_j+x^{e_j}Q_{j-1}\quad(j\ge0),\qquad e_j=k_{j-1}+k_j+2,
+\end{equation}
+and $Q_j(0)=1$, $\deg Q_j\le s_j$ for $j\ge0$. (The value of $e_0$ plays no role here, since $Q_{-1}=0$.)
+
+We quote three results.
+
+\begin{Lemma}[grafting {\cite{p94,p84}}]\label{lem:graft}
+If $F=1/(1+ux-x^2F_1)$, where $u$ is a constant and $F_1$ a power series, then $H_n(F)=H_{n-1}(F_1)$ for every $n\ge1$.
+\end{Lemma}
+
+\begin{Lemma}[{\cite[Thm.~2.4]{HanStern}}]\label{lem:mod4}
+Let $F\in R[[x]]$, let $\Gamma$ be a lift of the H-fraction of $\bar F$, and write $F=\Gamma+2\Delta$. If $k_j\ge1$, then
+$H_{s_j+1}(F)\equiv H_{s_j+k_j}(F)\equiv2\,[x^{s_j}]\bigl(Q_j\,\bar\Delta^{[0]}\bigr)\pmod4$, and $H_{s_j+t}(F)\equiv0\pmod4$ for $2\le t\le k_j-1$.
+\end{Lemma}
+
+In~\cite{HanStern} this is stated for $F\in\Z[[x]]$. It holds for $F\in R[[x]]$, because $F$ may be replaced by a series of $\Z[[x]]$ which is congruent to $F$ modulo~$4$.
+
+\begin{Lemma}[{\cite[Lem.~3.9]{HanStern}}]\label{lem:res}
+Let $d\ge1$, let $\eta\in\F_2[[y]]$ with $\eta(0)\ne0$, let $W\in\F_2[[y]][x]$ have degree less than $d$ in~$x$, and suppose that $V=\eta(y)x^d+yW(x)$
+has $d$ distinct roots $\xi_1,\dots,\xi_d$ in an algebraic closure of $\F_2((y))$. Then $\val(\xi_i)\ge1/d$, and for every $f\in\F_2[y][[x]]$, in $\F_2((x))[[y]]$,
+$$
+[x^{-1}]\,\frac{f(x)}{V(x)}=\sum_{i=1}^d\frac{f(\xi_i)}{V'(\xi_i)} .
+$$
+\end{Lemma}
+
+(The lemma is stated in~\cite{HanStern} for $f\in\F_2[[x]]$; the case $f\in\F_2[y][[x]]$ follows by linearity when the degree in $y$ is bounded, and this is the only case that we use.)
+
+\section{\texorpdfstring{The polynomials $1+2x^N+4\tau$}{The polynomials 1+2x**N+4tau}}\label{sec:N}
+
+In this section we prove Theorem~\ref{th:N}. Let $\rho=1+2x^N+4\tau$ with $N\ge3$. The coefficient of $x$ in $\rho$ is $c_1=4\tau_1$.
+
+\emph{Step 1. The graft.} As $\bar\rho=1$, we have $\bar G=1$, and there is a series $\Phi\in\Z[[x]]$ with $1/G=1-c_1x-2x^2\Phi$. By Lemma~\ref{lem:graft},
+\begin{equation}\label{eq:N:H}
+H_n(G)=H_{n-1}(2\Phi)=2^{n-1}H_{n-1}(\Phi)\qquad(n\ge1).
+\end{equation}
+Since $1/G(x^2)=\rho(x)/G(x)$, we get $1-c_1x^2-2x^4\Phi(x^2)=\rho\,(1-c_1x-2x^2\Phi)$, that is
+$$
+x^2\Phi(x^2)=\rho\,\Phi+\frac{1-c_1x^2-\rho\,(1-c_1x)}{2x^2} .
+$$
+We compute the last term modulo~$4$ and obtain
+\begin{equation}\label{eq:N:Phi}
+x^2\Phi(x^2)\equiv(1+2x^N)\,\Phi-x^{N-2}+2x^{-2}\kappa(x)\pmod4,\qquad\kappa(x)=\sum_{i\ge2}\kappa_ix^i=\bar\tau+\bar\tau_1(x+x^2) .
+\end{equation}
+
+\emph{Step 2. The lift.} Let $\Gamma\in\Z[[x]]$ be the solution of
+\begin{equation}\label{eq:N:Gamma}
+x^2\Gamma^2+\Gamma=x^{N-2} .
+\end{equation}
+Then $\Gamma=x^{N-2}/(1+x^2\Gamma)$ and $1+x^2\Gamma=1+x^N/(1+x^2\Gamma)$, hence
+$$
+\Gamma=\cfrac{x^{N-2}}{1+\cfrac{x^N}{1+x^2\Gamma}} .
+$$
+So $\Gamma$ is an H-fraction, purely periodic with $k_{2i}=N-2$, $k_{2i+1}=0$, and with $U_j=1$, $v_0=1$, $v_j=-1$ for $j\ge1$. By~\eqref{eq:N:Phi}, $\bar\Phi$ is a solution of $x^2\bar\Phi^2+\bar\Phi=x^{N-2}$, and this equation has only one solution
+in $\F_2[[x]]$; so $\bar\Phi=\bar\Gamma$, and $\Gamma$ is a lift of the H-fraction of~$\bar\Phi$. We have $s_{2i}=Ni$ and $s_{2i+1}=Ni+N-1$. By~\eqref{eq:N:H}, $\vv(H_n(G))=n-1$ if and only if $n-1$ is one of these numbers, that is, if and only if $n\equiv0,1\pmod N$. This proves~(a).
+
+\emph{Step 3. The series $\Delta$.} Write $\Phi=\Gamma+2\Delta$. We claim that
+\begin{equation}\label{eq:N:claim}
+x^2\Gamma(x^2)\equiv(1+2x^N)\,\Gamma-x^{N-2}\pmod4 .
+\end{equation}
+Indeed $\Gamma(x^2)=\Gamma^2+2\Omega$ with $\Omega\in\Z[[x]]$. We insert this in the equation $x^4\Gamma(x^2)^2+\Gamma(x^2)=x^{2N-4}$. Modulo~$4$ we have $x^4\Gamma(x^2)^2\equiv x^4\Gamma^4=(x^{N-2}-\Gamma)^2$. So $2\Gamma^2-2x^{N-2}\Gamma+2\Omega\equiv0$, that is
+$\Omega\equiv\Gamma^2+x^{N-2}\Gamma\pmod2$. Therefore $\Gamma(x^2)\equiv-\Gamma^2+2x^{N-2}\Gamma\pmod4$. We multiply by $x^2$ and use~\eqref{eq:N:Gamma}; this gives~\eqref{eq:N:claim}.
+
+The difference of \eqref{eq:N:Phi} and~\eqref{eq:N:claim}, divided by~$2$, is $x^2\bar\Delta(x)^2=\bar\Delta+x^{-2}\kappa$. So the series $\Lambda=x^2\bar\Delta$ satisfies
+\begin{equation}\label{eq:N:Lambda}
+\Lambda+\Lambda^2=\kappa,\qquad\Lambda(0)=0,\qquad\text{hence}\qquad\Lambda=\sum_{j\ge0}\kappa\bigl(x^{2^j}\bigr)=\sum_{n\ge1}\lambda_nx^n .
+\end{equation}
+
+\emph{Step 4. The determinants modulo~$4$.} Here $e_j=N$ for $j\ge1$, so $Q_{j+1}=Q_j+x^NQ_{j-1}$. This implies $Q_{j+4}=Q_{j+2}+x^{2N}Q_j$ over~$\F_2$, and with $Q_0=1$, $Q_2=1+x^N$ we get
+\begin{equation}\label{eq:N:gen}
+\sum_{i\ge0}Q_{2i}\,t^i=\frac{1+x^Nt}{1+t+x^{2N}t^2} .
+\end{equation}
+By Lemma~\ref{lem:mod4} with $j=2i$, $H_{Ni+1}(\Phi)\equiv H_{Ni+N-2}(\Phi)\equiv2D_i\pmod4$ with $D_i=[x^{Ni}]\bigl(Q_{2i}\bar\Delta^{[0]}\bigr)$, and the determinants strictly between them are $\equiv0$ modulo~$4$. We put $t=y/x^N$ in~\eqref{eq:N:gen}, and
+$\mu=y/(1+y)^2$:
+$$
+\sum_{i\ge0}D_iy^i=[x^0]\,\frac{(1+y)\,\bar\Delta^{[0]}}{(1+y)^2+yx^{-N}}=\frac1{1+y}\,[x^0]\,\frac{\bar\Delta^{[0]}}{1+\mu x^{-N}}
+=\frac1{1+y}\sum_{j\ge0}\mu^j\,[x^{Nj}]\bar\Delta^{[0]} .
+$$
+As $[x^{Nj}]\bar\Delta^{[0]}=[x^{2Nj}]\bar\Delta=\lambda_{2Nj+2}$, all the $D_i$ are equal to~$1$ if and only if $\sum_j\lambda_{2Nj+2}\,\mu^j=1$, that is, if and only if~\eqref{eq:condN} holds. By~\eqref{eq:N:H}, $D_i=1$ means that $\vv(H_n(G))=n$ for
+$n=Ni+2$ and $n=Ni+N-1$. This proves~(b). For $N=3$ and $N=4$ these are all the $n\ge1$ with $n\not\equiv0,1\pmod N$. \qed
+
+\medskip
+In general, two things are different. The series $\Gamma$ does not satisfy the equation of $\Phi$ modulo~$4$ for a suitable~$\rho$, so $\kappa$ belongs to the field $\F_2(x,\bar\Gamma)$ and not to~$\F_2(x)$; and the
+generating function of the $D_i$ has a more complicated denominator, whose roots must be used. The next sections deal with these two points.
+
+\section{The grafted series and its equation modulo \texorpdfstring{$4$}{4}}\label{sec:graft}
+
+Let $\rho\in\Z[x]$ with $\rho(0)=1$, let $r=\bar\rho=1+r_1x+r_2x^2$, and let $h=1$ if $r_2=0$, $h=2$ if $r_2=1$. Let $c_1$ be the coefficient of~$x$ in~$\rho$.
+
+\begin{Lemma}\label{lem:grafts}
+There is a series $\Phi\in R[[x]]$ with $H_n(G)=u_n\,2^{n-h}\,H_{n-h}(\Phi)$ for $n\ge h$, where $u_n\in R$ is invertible. If $h=1$, then
+\begin{equation}\label{eq:graft1}
+\frac1G=1-c_1x-2x^2\Phi .
+\end{equation}
+If $h=2$, then, with $f\in\Z[[x]]$, $\bar f=1$, $f_0=f(0)$ and $u\in R$, $\bar u=0$,
+\begin{equation}\label{eq:graft2}
+\frac1G=1-c_1x-x^2f,\qquad\frac{f_0}f=1+ux-2x^2\Phi .
+\end{equation}
+\end{Lemma}
+
+\begin{proof}
+From $G(x)=\rho(x)G(x^2)$ we get $\bar G=r\bar G^2$, so $1/\bar G=r$. If $h=1$, the coefficients of $x^k$, $k\ge2$, in $1/G$ are even. This defines $\Phi\in\Z[[x]]$, and Lemma~\ref{lem:graft} gives $H_n(G)=H_{n-1}(2\Phi)=2^{n-1}H_{n-1}(\Phi)$. If
+$h=2$, then $r=1+r_1x+x^2$, so $1/G=1-c_1x-x^2f$ with $\bar f=1$. Hence $f_0$ is odd and $f_0/f\in R[[x]]$ has the constant term~$1$ and is $\equiv1\pmod2$. This defines $u$ and~$\Phi$, and Lemma~\ref{lem:graft}, used twice, gives
+$H_n(G)=H_{n-1}(f)=f_0^{n-1}H_{n-1}(f/f_0)=f_0^{n-1}H_{n-2}(2\Phi)=f_0^{n-1}2^{n-2}H_{n-2}(\Phi)$ for $n\ge2$.
+\end{proof}
+
+\begin{Lemma}\label{lem:mahler}
+There are $A_0,A_1,A_2,A_3\in R[x]$, given by~\eqref{eq:A1} and~\eqref{eq:A2} below, such that
+\begin{equation}\label{eq:mahler}
+A_0+A_1\Phi+A_2\,\Phi(x^2)+2A_3\,\Phi\,\Phi(x^2)=0,\qquad\bar A_1=r,\quad\bar A_2=x^{2h} .
+\end{equation}
+Consequently, with $C=\bar A_0\in\F_2[x]$, $\bar\Phi$ is the unique solution in $\F_2[[x]]$ of
+\begin{equation}\label{eq:quad}
+x^{2h}\,\bar\Phi^2+r\,\bar\Phi+C=0 .
+\end{equation}
+\end{Lemma}
+
+\begin{proof}
+Put $B=\bigl(1-c_1x^2-\rho\,(1-c_1x)\bigr)/x^2$. It is a polynomial of $\Z[x]$, since the terms of degree $0$ and $1$ of the numerator vanish. We use $1/G(x^2)=\rho(x)/G(x)$.
+
+If $h=1$, then $1-c_1x^2-2x^4\Phi(x^2)=\rho\,(1-c_1x-2x^2\Phi)$, which is~\eqref{eq:mahler} with
+\begin{equation}\label{eq:A1}
+A_0=B/2,\qquad A_1=\rho,\qquad A_2=-x^2,\qquad A_3=0 ;
+\end{equation}
+as the other terms belong to $\Z[[x]]$, so does~$A_0$.
+
+If $h=2$, then $1-c_1x^2-x^4f(x^2)=\rho\,(1-c_1x-x^2f)$, that is $x^2f(x^2)=\rho f+B$. Put $\ell=1+ux$ and $\ell_2=1+ux^2$, so that $f=f_0/(\ell-2x^2\Phi)$ and $f(x^2)=f_0/(\ell_2-2x^4\Phi(x^2))$. We multiply by the two denominators:
+$$
+x^2f_0\,(\ell-2x^2\Phi)=\bigl(\ell_2-2x^4\Phi(x^2)\bigr)\bigl(\rho f_0+B\ell-2x^2B\Phi\bigr) .
+$$
+We expand this and divide by $2x^2$; the result is~\eqref{eq:mahler} with
+\begin{equation}\label{eq:A2}
+A_0=\frac{x^2f_0\ell-\ell_2(\rho f_0+B\ell)}{2x^2},\quad A_1=\ell_2B-x^2f_0,\quad A_2=x^2(\rho f_0+B\ell),\quad A_3=-x^4B .
+\end{equation}
+Again $A_0\in R[x]$, because the other terms belong to $R[[x]]$. Modulo~$2$ we have $f_0\equiv\ell\equiv\ell_2\equiv1$ and
+$x^2\bar B=1+r_1x^2+(1+r_1x+x^2)(1+r_1x)=x^2+r_1x^3$, so $\bar B=1+r_1x$. Hence $\bar A_1=1+r_1x+x^2=r$ and $\bar A_2=x^2(r+1+r_1x)=x^4$.
+
+Finally, \eqref{eq:mahler} modulo~$2$ is~\eqref{eq:quad}, as $\bar\Phi(x^2)=\bar\Phi^2$. Since $r(0)=1$, \eqref{eq:quad} determines the coefficients of $\bar\Phi$ one after the other.
+\end{proof}
+
+\begin{Lemma}\label{lem:tau}
+Let $\tau\in x\Z[x]$, let $\rho'=\rho+4\tau$, and let $\Phi'$ be the series of Lemma~\textup{\ref{lem:grafts}} for~$\rho'$. Then
+$$
+\Phi'\equiv\Phi+2\delta_\tau\pmod4,\qquad\delta_\tau=\sum_{k\ge0}\gamma_{k+2h}\,x^k\in\F_2[[x]],\qquad\sum_{k\ge1}\gamma_kx^k=r\sum_{j\ge0}\Bigl(\frac{\bar\tau}r\Bigr)\bigl(x^{2^j}\bigr) .
+$$
+In particular $\bar\Phi'=\bar\Phi$, the map $\tau\mapsto\delta_\tau$ is additive, and it depends only on $\bar\tau$ and~$r$.
+\end{Lemma}
+
+\begin{proof}
+We have $\rho'\equiv\rho\,(1+4\bar\tau/r)\pmod8$. Let $\lambda=\sum_{j\ge0}(\bar\tau/r)(x^{2^j})$, so that $r\lambda=\sum_{k\ge1}\gamma_kx^k$. The product over all $x^{2^j}$ gives $G'\equiv G\,(1+4\lambda)\pmod8$, and, as $1/G\equiv r\pmod2$, $1/G'\equiv1/G+4r\lambda\pmod8$. If $h=1$, the terms of
+degree at least~$2$ give $-2x^2\Phi'\equiv-2x^2\Phi+4x^2\delta_\tau\pmod8$. If $h=2$, they give $f'\equiv f+4S\pmod8$ with $S=\sum_{k\ge0}\gamma_{k+2}x^k$. Then $f'_0\equiv f_0+4\gamma_2$, and since $\bar f=1$ and $f_0$ is odd,
+$f'_0/f'\equiv(f_0+4\gamma_2)(1/f+4S)\equiv f_0/f+4\gamma_2+4S\pmod8$. The terms of degree at least~$2$ of $4\gamma_2+4S$ are $4x^2\delta_\tau$; so $-2x^2\Phi'\equiv-2x^2\Phi+4x^2\delta_\tau\pmod8$.
+\end{proof}
+
+\section{Periodic H-fractions and generating functions}\label{sec:H}
+
+\subsection{The periodic H-fraction}\label{sec:per}
+Suppose that the H-fraction of $\bar\Phi$ is purely periodic with period $p\ge1$: $k_{j+p}=k_j$ and $U_{j+p+1}=U_{j+1}$ for $j\ge0$. We put $k_{-1}=k_{p-1}$, so that $e_{j+p}=e_j$ for $j\ge0$, and
+$$
+T=\sum_{j=0}^{p-1}(k_j+1),\qquad s_{j+p}=s_j+T,\qquad\mathcal C=\{c:0\le c<p,\ k_c\ge1\} .
+$$
+The elements of $\mathcal C$ are the \emph{gap classes}. We choose the lift $\Gamma$ of the H-fraction as follows: the $U_{j+1}$ are lifted to polynomials $\widehat U_{j+1}\in\Z[x]$ with coefficients $0$ and~$1$, $v_0=1$ and $v_j=-1$ for $j\ge1$. Define $\widehat P_j,\widehat Q_j\in\Z[x]$ by
+$$
+\begin{gathered}
+\widehat P_0=0,\quad\widehat Q_0=1,\quad\widehat P_1=x^{k_0},\quad\widehat Q_1=\widehat U_1,\\
+\widehat P_{j+1}=\widehat U_{j+1}\widehat P_j+x^{e_j}\widehat P_{j-1},\quad\widehat Q_{j+1}=\widehat U_{j+1}\widehat Q_j+x^{e_j}\widehat Q_{j-1}\quad(j\ge1),
+\end{gathered}
+$$
+so that $Q_j$ is the reduction of $\widehat Q_j$; let $P_j$ be that of~$\widehat P_j$. By periodicity $\Gamma$ is obtained by replacing $\widehat U_p$ by $\widehat U_p+x^{k_{p-1}+2}\Gamma$ in the $p$-th convergent. This gives
+\begin{equation}\label{eq:Gammaquad}
+q_2\Gamma^2+q_1\Gamma+q_0=0,\qquad q_2=x^{k_{p-1}+2}\widehat Q_{p-1},\quad q_1=\widehat Q_p-x^{k_{p-1}+2}\widehat P_{p-1},\quad q_0=-\widehat P_p .
+\end{equation}
+Let $a=\bar q_1=Q_p+x^{k_{p-1}+2}P_{p-1}\in\F_2[x]$. In~\eqref{eq:Gammaquad} and in the formula for $a$ we put $\widehat P_{0}=0$ when $p=1$. We have $a(0)=1$.
+
+\begin{Lemma}\label{lem:a}
+\begin{enumerate}
+\item[(a)] For given $k_0,\dots,k_{p-1}$ and $U_1,\dots,U_p$ (with $\deg U_{j+1}\le k_j+1$ and $U_{j+1}(0)=1$), the H-fraction of~$\bar\Phi$ is the periodic H-fraction defined by them if and only if
+\begin{equation}\label{eq:check}
+k_{p-1}=2h-2,\qquad a=r\,Q_{p-1},\qquad P_p=C\,Q_{p-1} .
+\end{equation}
+\item[(b)] $\bar\Gamma=\bar\Phi$ is not a rational function. As it is quadratic over $\F_2(x)$ by~\eqref{eq:quad}, every element of $L=\F_2(x,\bar\Gamma)$ is $u+v\bar\Gamma$ with unique $u,v\in\F_2(x)$.
+\item[(c)] $\theta=Q_p+x^{2h}Q_{p-1}\bar\Gamma$ is the unique solution in $\F_2[[x]]$ of
+\begin{equation}\label{eq:theta}
+\theta^2+a\,\theta+x^{2T}=0,\qquad\theta(0)=1 .
+\end{equation}
+\end{enumerate}
+\end{Lemma}
+
+\begin{proof}
+An infinite H-fraction is not a rational function; this gives~(b). Let $\bar\Gamma$ be the value of the periodic H-fraction in~(a). It satisfies $\bar q_2\bar\Gamma^2+a\bar\Gamma+P_p=0$ with $\bar q_2=x^{k_{p-1}+2}Q_{p-1}$. If $\bar\Gamma=\bar\Phi$, this
+equation is proportional to~\eqref{eq:quad} by~(b). So $a=r\,x^{k_{p-1}+2-2h}Q_{p-1}$ and $P_p=C\,x^{k_{p-1}+2-2h}Q_{p-1}$, and the first equality at $x=0$ gives $k_{p-1}+2-2h=0$. Conversely, if~\eqref{eq:check} holds, then the equation of $\bar\Gamma$ is $Q_{p-1}$ times~\eqref{eq:quad}, and
+$\bar\Gamma=\bar\Phi$ by the uniqueness in Lemma~\ref{lem:mahler}. For~(c), let $\omega=x^{2h}Q_{p-1}\bar\Gamma$; by~(a), $\omega=\bar q_2\bar\Gamma$. Then $\omega^2+a\omega=\bar q_2P_p$, and
+$$
+\theta^2+a\theta=\omega^2+a\omega+Q_p(Q_p+a)=x^{2h}\bigl(Q_{p-1}P_p+Q_pP_{p-1}\bigr) .
+$$
+From the recurrences, $Q_{j}P_{j+1}+Q_{j+1}P_{j}=x^{e_j}(Q_{j-1}P_j+Q_jP_{j-1})$ for $j\ge1$, and $Q_0P_1+Q_1P_0=x^{k_0}$. So $Q_{p-1}P_p+Q_pP_{p-1}=x^{k_0+e_1+\cdots+e_{p-1}}$, and the exponent is
+$2(k_0+\cdots+k_{p-1})-k_{p-1}+2(p-1)=2T-k_{p-1}-2=2T-2h$. Finally $\theta(0)=Q_p(0)=1$, and the other solution $\theta+a$ of~\eqref{eq:theta} vanishes at $x=0$.
+\end{proof}
+
+\subsection{The hypothesis}
+Let $E\ge0$ be the largest integer such that $a\in\F_2[x^{2^E}]$ and $2^E$ divides~$T$. Put $m=2^E$, $T'=T/m$, $a(x)=a_1(x^m)$, and
+\begin{equation}\label{eq:V}
+\mathcal V(x)=(1+y)^2x^{T'}+y\,a_1(x)\in\F_2[y][x] .
+\end{equation}
+
+\medskip\noindent\emph{Hypothesis \textup{(H)}.} The H-fraction of $\bar\Phi$ is purely periodic, $k_j\le2$ for every~$j$, $\deg a_1<T'$, and $\mathcal V$ is separable, as a polynomial in~$x$ over $\F_2(y)$.
+
+\medskip
+By~\eqref{eq:quad} and Lemma~\ref{lem:a}(a), for given data $(k_j,U_{j+1})_{0\le j<p}$ this is a finite verification. By Lemma~\ref{lem:tau}, (H) depends only on $\rho$ modulo~$4$ and, for $\rho+4\tau$, is equivalent to (H) for~$\rho$. (Modulo~$4$ is enough, since every $\rho'\equiv\rho\pmod4$ with $\rho'(0)=1$ is $\rho+4\tau$.)
+
+Suppose that (H) holds. Then Lemma~\ref{lem:res} applies to $\mathcal V$ with $d=T'$, $\eta=(1+y)^2$ and $W=a_1$. Let $\xi$ run through its $T'$ roots. We have $\xi\ne0$, since $\mathcal V(0)=y$. Every Laurent series $S\in\F_2((x))$ has a value $S(\xi)$, since
+$\val(\xi)>0$, and $S\mapsto S(\xi)$ is a homomorphism. No $\xi$ is algebraic over~$\F_2$: otherwise the coefficients of $1,y,y^2$ in $\mathcal V(\xi)=0$ would vanish, and $\xi=0$. So $f(\xi)$ is the value of the rational function $f$ if
+$f\in\F_2(x)$. For $S\in\F_2(y)\otimes\F_2((x))$ put
+$$
+\Tr(S)=\sum_\xi S(\xi)\in\F_2((y)) .
+$$
+Let $K=\F_2(y)[x]/(\mathcal V)$, a product of finite separable extensions of~$\F_2(y)$. An element of $\F_2(y)(x)$ without pole at the $\xi$ has an image in~$K$, and $\Tr$ is on such elements the trace of~$K$, with values in~$\F_2(y)$. We have $\Tr(S^2)=\Tr(S)^2$ and
+$\Tr(gS)=g\Tr(S)$ for $g\in\F_2(y)$.
+
+\subsection{The generating function of a gap class}
+
+\begin{Lemma}\label{lem:Rc}
+Let $0\le c<p$ and $R_c=Q_{c+p}+a\,Q_c$. Then $R_c=0$ or $\ord R_c\ge s_c+1$, and
+\begin{equation}\label{eq:genQ}
+\sum_{i\ge0}Q_{pi+c}\,t^i=\frac{Q_c+t\,R_c}{1+a\,t+x^{2T}t^2}\in\F_2[x][[t]] .
+\end{equation}
+\end{Lemma}
+
+\begin{proof}
+Extend $(Q_j)$ to all $j\in\Z$ by~\eqref{eq:Q} with periodic coefficients, read backwards: $Q_{j-1}=x^{-e_j}(Q_{j+1}+U_{j+1}Q_j)$ for $j\le-1$. These are Laurent polynomials. The matrix that maps the column $(Q_c,Q_{c-1})$ to $(Q_{c+p},Q_{c+p-1})$ is a product of $p$ consecutive matrices
+$F_j=\bigl(\begin{smallmatrix}U_{j+1}&x^{e_j}\\1&0\end{smallmatrix}\bigr)$, taken cyclically. So its trace and determinant do not depend on~$c$. The determinant is $\prod_jx^{e_j}=x^{2T}$. For $c=0$ the matrix is
+$\bigl(\begin{smallmatrix}Q_p&x^{k_{p-1}+2}P_p\\Q_{p-1}&x^{k_{p-1}+2}P_{p-1}\end{smallmatrix}\bigr)$; indeed the sequence $x^{k_{p-1}+2}P_j$ satisfies the recurrence~\eqref{eq:Q} for $j\ge0$ if we put $P_{-1}=x^{-k_{p-1}-2}$, and its values at $j=0,-1$ are $0,1$. So the trace is~$a$, and by the
+theorem of Cayley and Hamilton
+\begin{equation}\label{eq:CH}
+Q_{c+p}+a\,Q_c+x^{2T}Q_{c-p}=0\qquad(c\in\Z),
+\end{equation}
+which gives~\eqref{eq:genQ} and $R_c=x^{2T}Q_{c-p}$. By induction on $n\ge0$, $\ord Q_{-n-1}\ge-(e_{-1}+\cdots+e_{-n})$: this holds for $Q_{-1}=0$ and for $Q_{-2}=x^{-e_{-1}}$, and $Q_{-n-2}=x^{-e_{-n-1}}(Q_{-n}+U_{-n}Q_{-n-1})$. With $n=p-c-1$ and $e_{-l}=e_{p-l}$ we get
+$$
+\ord R_c\ge2T-\sum_{l=c+1}^{p-1}e_l=2T-\sum_{l=c}^{p-2}k_l-\sum_{l=c+1}^{p-1}k_l-2(p-1-c)=2s_c+k_c+k_{p-1}+2\ge s_c+1 .
+$$
+\end{proof}
+
+Let $c\in\mathcal C$. Write $s_c=m\,s'_c+\varepsilon_c$ with $0\le\varepsilon_c<m$, and
+$$
+g_c(x)=x^TQ_c(x)+y\,R_c(x)=\sum_ng_{c,n}x^n\in\F_2[y][x] .
+$$
+For $0\le\varepsilon<m$ put
+\begin{equation}\label{eq:w}
+w_{c,\varepsilon}=\frac1{x^{s'_c+1}\,\mathcal V'(x)}\sum_{n\equiv\varepsilon_c-\varepsilon\ (m)}g_{c,n}\,x^{(n+\varepsilon-\varepsilon_c)/m}\ \in\F_2(y)(x) .
+\end{equation}
+
+\begin{Proposition}\label{prop:crit}
+Let $\rho$ satisfy~\textup{(H)}, write $\Phi=\Gamma+2\Delta$, and put $Z=\bar\Delta^{[0]}$. Then Theorem~\textup{\ref{th:main}(i)} holds. For $c\in\mathcal C$ and $i\ge0$ let
+$D^{(c)}_i=[x^{s_c+Ti}](Q_{pi+c}Z)\in\F_2$. Then
+\begin{equation}\label{eq:gen}
+\sum_{i\ge0}D^{(c)}_i\,y^i=\Tr\Bigl(\sum_{0\le\varepsilon<m}w_{c,\varepsilon}\,Z\dg{\varepsilon}\Bigr)\qquad(c\in\mathcal C),
+\end{equation}
+and the law~\eqref{eq:law} holds if and only if all these series are equal to $1/(1+y)$.
+\end{Proposition}
+
+\begin{proof}
+$H_l(\Phi)$ is odd if and only if $l$ is one of the~$s_j$. With Lemma~\ref{lem:grafts} and $l=n-h$ this gives~(i). The gaps are the integers $s_j+1$ and $s_j+k_j$ with $k_j\in\{1,2\}$. Write $j=pi+c$ with $c\in\mathcal C$. By Lemma~\ref{lem:mod4}, the determinant of $\Phi$ at these gaps is
+$\equiv2D^{(c)}_i\pmod4$. So the law holds if and only if $D^{(c)}_i=1$ for all $c$ and~$i$.
+
+Fix~$c$. We put $t=y/x^T$ in~\eqref{eq:genQ}. As $1+y^2=(1+y)^2$, we get in $\F_2((x))[[y]]$
+$$
+\sum_{i\ge0}D^{(c)}_iy^i=[x^{s_c}]\Bigl(Z\sum_iQ_{pi+c}\,(y/x^T)^i\Bigr)=[x^{s_c}]\,\frac{F}{V},
+$$
+with $F=g_c\,Z$ and $V=(1+y)^2x^T+y\,a(x)=\mathcal V(x^m)$.
+The expansion of $1/V$ contains only powers of~$x^m$. Hence $[x^{s_c}](F/V)=[x^{s'_c}](F\dg{\varepsilon_c}/\mathcal V)$, where the operator $\dg{\varepsilon_c}$ acts coefficientwise in~$y$. Let $z_l$ be the coefficient of $x^l$ in~$Z$. The coefficient of $x^{mk+\varepsilon_c}$ in $F$ is
+$\sum_ng_{c,n}z_{mk+\varepsilon_c-n}$. We group the $n$ by the residue $\varepsilon\equiv\varepsilon_c-n\pmod m$ and obtain
+$$
+F\dg{\varepsilon_c}=\sum_{0\le\varepsilon<m}\Bigl(\sum_{n\equiv\varepsilon_c-\varepsilon\ (m)}g_{c,n}\,x^{(n+\varepsilon-\varepsilon_c)/m}\Bigr)Z\dg{\varepsilon} .
+$$
+Moreover $\ord F\ge s_c+1$, because $s_c<T$ and $\ord R_c\ge s_c+1$. So $\ord F\dg{\varepsilon_c}\ge s'_c+1$, and Lemma~\ref{lem:res}, applied to $x^{-s'_c-1}F\dg{\varepsilon_c}\in\F_2[y][[x]]$, gives
+$$
+[x^{s'_c}]\,\frac{F\dg{\varepsilon_c}}{\mathcal V}=[x^{-1}]\,\frac{x^{-s'_c-1}F\dg{\varepsilon_c}}{\mathcal V}=\sum_\xi\frac{\xi^{-s'_c-1}F\dg{\varepsilon_c}(\xi)}{\mathcal V'(\xi)} ,
+$$
+which is~\eqref{eq:gen}.
+\end{proof}
+
+\section{The value of the quadratic series at the roots}\label{sec:value}
+
+This is the main point of the paper.
+
+\begin{Proposition}\label{prop:value}
+Suppose that $\rho$ satisfies~\textup{(H)}, and let $\xi$ be a root of~$\mathcal V$. Then
+\begin{equation}\label{eq:value}
+\theta(\xi)=\frac{\xi^T}{y^m},\qquad
+\bar\Gamma(\xi)=\frac{\xi^Ty^{-m}+Q_p(\xi)}{\xi^{2h}\,Q_{p-1}(\xi)} .
+\end{equation}
+So for every $f=u+v\bar\Gamma\in L$ the values $f(\xi)$ are the values at $\xi$ of one element of~$K$, and $\Tr(gf)\in\F_2(y)$ for every $g\in K$.
+\end{Proposition}
+
+\begin{proof}
+Consider the equation $X^2+a_1X+x^{2T'}=0$. As $a_1(0)=a(0)=1$, it has exactly one solution $\theta_1\in\F_2[[x]]$ with $\theta_1(0)=1$, by Hensel's lemma. Then $\theta_1(x^m)$ is a solution of~\eqref{eq:theta}, because $a_1(x^m)=a$ and $mT'=T$. By uniqueness
+$\theta(x)=\theta_1(x^m)$, and since $m$ is a power of~$2$ and the coefficients are in~$\F_2$,
+$$
+\theta(x)=\theta_1(x)^m .
+$$
+Now $\mathcal V(\xi)=0$ means that $a_1(\xi)=\xi^{T'}(1+y)^2/y=\xi^{T'}(y+y^{-1})$. Hence
+$$
+X^2+a_1(\xi)X+\xi^{2T'}=\bigl(X+\xi^{T'}y\bigr)\bigl(X+\xi^{T'}y^{-1}\bigr),
+$$
+and $\theta_1(\xi)$ is one of the two roots. We have $\val(a_1(\xi))=0$, so $T'\val(\xi)=1$. The roots $\xi^{T'}y$ and $\xi^{T'}y^{-1}$ have the valuations $2$ and~$0$, and $\theta_1(\xi)$ has the valuation~$0$. So $\theta_1(\xi)=\xi^{T'}/y$ and
+$\theta(\xi)=\theta_1(\xi)^m=\xi^T/y^m$. The formula for $\bar\Gamma(\xi)$ follows from the definition of $\theta$ in Lemma~\ref{lem:a}(c); the polynomial $Q_{p-1}$ does not vanish at~$\xi$, since $\xi$ is not algebraic over~$\F_2$. The other statements are clear.
+\end{proof}
+
+\begin{Remark}
+The polynomial $X^2+aX+x^{2T}$ is the characteristic polynomial of the matrix of a period, by the proof of Lemma~\ref{lem:Rc}. When $E=0$, the roots $\xi$ of $\mathcal V$ are the points where this matrix has the eigenvalue $\xi^Ty$, and the proposition says which eigenvalue belongs to the
+eigenvector given by~$\bar\Gamma$. When $E\ge1$, the residues are taken in the variable $x^m$, but $\bar\Gamma$ is needed as a function of~$x$; the identity $\theta=\theta_1^m$ removes this difficulty.
+\end{Remark}
+
+\section{Proof of Theorem \texorpdfstring{\ref{th:main}}{1.1}}\label{sec:proof}
+
+We suppose that $\rho$ satisfies~(H), and we keep the notation of Sections~\ref{sec:graft}--\ref{sec:value}.
+
+\subsection{\texorpdfstring{The equation of $\bar\Delta$}{The equation of Delta}}
+
+\begin{Lemma}\label{lem:S}
+Write $\Gamma(x^2)=\Gamma^2+2\Omega$ with $\Omega\in\Z[[x]]$. Then
+\begin{align}
+\bar\Omega&=\frac1{a^2}\cdot\overline{\tfrac12\bigl(q_0(x^2)+q_1(x^2)\Gamma^2+q_2(x^2)\Gamma^4\bigr)}\ \in L,\label{eq:Omega}\\
+r\,\bar\Delta+x^{2h}\bar\Delta^2&=S,\qquad S=\overline{\tfrac12\bigl(A_0+A_1\Gamma+A_2\Gamma^2\bigr)}+x^{2h}\,\bar\Omega+\bar A_3\,\bar\Gamma^3\ \in L .\label{eq:S}
+\end{align}
+\end{Lemma}
+
+\begin{proof}
+By~\eqref{eq:Gammaquad}, $q_2(x^2)\Gamma(x^2)^2+q_1(x^2)\Gamma(x^2)+q_0(x^2)=0$. Modulo~$4$ we have $\Gamma(x^2)^2\equiv\Gamma^4$ and $2q_1(x^2)\Omega\equiv2a^2\Omega$. This gives the formula~\eqref{eq:Omega}. Next, we insert $\Phi=\Gamma+2\Delta$ and
+$\Phi(x^2)\equiv\Gamma^2+2\Omega+2\Delta^2\pmod4$ in~\eqref{eq:mahler}. Modulo~$4$ we get
+$$
+A_0+A_1\Gamma+A_2\Gamma^2+2r\Delta+2x^{2h}(\Omega+\Delta^2)+2A_3\Gamma^3\equiv0,
+$$
+and half of this is the equation in~\eqref{eq:S}. The two series $\frac12(\dots)$ belong to $R[[x]]$.
+
+It remains to see that their reductions belong to~$L$. Let $\mathcal O\subset\Q(x)$ be the ring of the fractions $f/(x^ig)$ with $f,g\in R[x]$, $i\ge0$ and $g(0)$ odd. We have $\mathcal O\subset R((x))$, the reduction modulo~$2$ maps $\mathcal O$ onto $\F_2(x)$, and its kernel is
+$2\mathcal O$. In~\eqref{eq:Gammaquad}, $q_2=x^{2h}\widehat Q_{p-1}$ is invertible in~$\mathcal O$. So $\mathcal O+\mathcal O\Gamma$ is a ring, and it contains the two expressions in parentheses. If $u+v\Gamma\in2R[[x]]$ with $u,v\in\mathcal O$, then $\bar u+\bar v\bar\Gamma=0$, so $\bar u=\bar v=0$ by Lemma~\ref{lem:a}(b),
+and $\frac12(u+v\Gamma)=\frac u2+\frac v2\Gamma$ with $\frac u2,\frac v2\in\mathcal O$. Its reduction is in~$L$.
+\end{proof}
+
+The proof shows how to compute $S$: reduce the polynomials in~$\Gamma$ with~\eqref{eq:Gammaquad} to the form $u+v\Gamma$, $u,v\in\Q(x)$, divide by~$2$, and reduce modulo~$2$. Now put
+\begin{equation}\label{eq:Lambda}
+\Lambda=\frac{x^{2h}}r\,\bar\Delta\in\F_2[[x]],\qquad\kappa=\frac{x^{2h}}{r^2}\,S\in L,\qquad\text{so that}\qquad\Lambda+\Lambda^2=\kappa .
+\end{equation}
+
+\subsection{Decimations}
+The operators $[b]$, $b\in\{0,1\}$, map $L$ into itself: by~\eqref{eq:quad}, $\bar\Gamma=(C+x^{2h}\bar\Gamma^2)/r$, so
+\begin{equation}\label{eq:halfL}
+(u+v\bar\Gamma)^{[b]}=\Bigl(u+\frac{vC}r\Bigr)^{[b]}+\Bigl(\frac{x^{2h}v}r\Bigr)^{[b]}\,\bar\Gamma\qquad(u,v\in\F_2(x)).
+\end{equation}
+For $I\in\F_2(x)$ and $J\in L$ we have $I\Lambda+J=I\Lambda^2+(I\kappa+J)$, hence
+\begin{equation}\label{eq:decim}
+(I\Lambda+J)^{[b]}=I^{[b]}\Lambda+(I\kappa+J)^{[b]} .
+\end{equation}
+For $0\le\varepsilon<m$ with the binary digits $b_0,\dots,b_{E-1}$, start with the pair $(x^{-2h}r,0)$ and apply successively, for $b=0,b_0,b_1,\dots,b_{E-1}$, the map
+$$
+(I,J)\longmapsto\bigl(I^{[b]},\,(I\kappa+J)^{[b]}\bigr) .
+$$
+Let $(I_\varepsilon,J_\varepsilon)\in\F_2(x)\times L$ be the result. As $\bar\Delta=x^{-2h}r\Lambda$ and $Z=\bar\Delta^{[0]}$, \eqref{eq:decim} gives
+\begin{equation}\label{eq:Zeps}
+Z\dg\varepsilon=I_\varepsilon\,\Lambda+J_\varepsilon\qquad(0\le\varepsilon<m).
+\end{equation}
+
+\subsection{The Frobenius relation}
+Let $c\in\mathcal C$. By Proposition~\ref{prop:value} the following are elements of~$K$, where the elements of $L$ are replaced by their values:
+\begin{equation}\label{eq:mn}
+m_c=\sum_{0\le\varepsilon<m}w_{c,\varepsilon}I_\varepsilon,\qquad n_c=\sum_{0\le\varepsilon<m}w_{c,\varepsilon}J_\varepsilon,\qquad\nu_c=\Tr(n_c)+\frac1{1+y}\in\F_2(y) .
+\end{equation}
+The elements $m_c,m_c^2,m_c^4,\dots$ of the finite-dimensional $\F_2(y)$-vector space $K$ are linearly dependent. Let $d_c$ be the least integer such that $m_c^{2^{d_c}}$ is a linear combination of the preceding ones, and write
+\begin{equation}\label{eq:rel}
+\sum_{k=0}^{d_c}\alpha_{c,k}\,m_c^{2^k}=0,\quad\alpha_{c,k}\in\F_2(y),\ \alpha_{c,d_c}=1,\qquad\text{and}\qquad \Pi_c(w)=\sum_{k=0}^{d_c}\alpha_{c,k}\,w^{2^k} .
+\end{equation}
+Finally put, with the value of $\kappa$ in~$K$,
+\begin{equation}\label{eq:Theta}
+\Theta_c(\rho)=\sum_{k=0}^{d_c}\alpha_{c,k}\Bigl(\sum_{l=0}^{k-1}\Tr\bigl(m_c^{2^k}\kappa^{2^l}\bigr)+\nu_c^{\,2^k}\Bigr)\in\F_2(y) .
+\end{equation}
+
+\begin{Proposition}\label{prop:Theta}
+Let $W_c=\frac1{1+y}+\sum_{i\ge0}D^{(c)}_iy^i\in\F_2[[y]]$. Then $\Pi_c(W_c)=\Theta_c(\rho)$.
+\end{Proposition}
+
+\begin{proof}
+By~\eqref{eq:gen}, \eqref{eq:Zeps} and~\eqref{eq:mn}, $W_c=\Tr(m_c\Lambda)+\nu_c$. From~\eqref{eq:Lambda} we get $\Lambda^{2^k}=\Lambda+\sum_{l<k}\kappa^{2^l}$ for $k\ge0$. As the Frobenius map commutes with the sum over the roots,
+$$
+\sum_k\alpha_{c,k}\Tr(m_c\Lambda)^{2^k}=\sum_k\alpha_{c,k}\Tr\bigl(m_c^{2^k}\Lambda^{2^k}\bigr)
+=\Tr\Bigl(\sum_k\alpha_{c,k}m_c^{2^k}\,\Lambda\Bigr)+\sum_k\alpha_{c,k}\sum_{l<k}\Tr\bigl(m_c^{2^k}\kappa^{2^l}\bigr),
+$$
+and the first term on the right-hand side is~$0$ by~\eqref{eq:rel}. Since $\Pi_c$ is additive, the result follows.
+\end{proof}
+
+\subsection{End of the proof}
+Part~(i) of Theorem~\ref{th:main} is in Proposition~\ref{prop:crit}.
+
+(ii) By Proposition~\ref{prop:crit}, the law holds if and only if $W_c=0$ for every $c\in\mathcal C$. If this is true, then $\Theta_c(\rho)=\Pi_c(0)=0$. Conversely, if $\Theta_c(\rho)=0$ and $\Pi_c$ is injective on $\F_2[[y]]$, then $W_c=0$, by Proposition~\ref{prop:Theta}. By~\eqref{eq:w} and the
+recursion for~$I_\varepsilon$, the element $m_c$, and so~$\Pi_c$, depends only on $r$ and on the H-fraction of~$\bar\Phi$, hence only on $\rho$ modulo~$4$.
+
+(iii) Let $\rho'=\rho+4\tau$. By Lemma~\ref{lem:tau}, $\rho'$ satisfies~(H) with the same H-fraction. We use the same lift~$\Gamma$; then $\bar\Delta'=\bar\Delta+\delta_\tau$, and
+$$
+W'_c=W_c+L_c(\bar\tau),\qquad L_c(\bar\tau)=\Tr\Bigl(\sum_{0\le\varepsilon<m}w_{c,\varepsilon}\,\bigl(\delta_\tau^{[0]}\bigr)\dg\varepsilon\Bigr),
+$$
+by~\eqref{eq:gen}. The map $L_c$ is additive, and it depends only on $r$ and on the H-fraction. By Proposition~\ref{prop:Theta} for $\rho'$ and for~$\rho$, $\Theta_c(\rho')=\Theta_c(\rho)+\Pi_c(L_c(\bar\tau))$, and $\tau\mapsto \Pi_c(L_c(\bar\tau))$ is
+additive. For $\tau=x^i$ its value is $M_{c,i}$. This proves~(iii). \qed
+
+\begin{Lemma}\label{lem:inj}
+Let $P(w)=\sum_k\alpha_kw^{2^k}$ with $\alpha_k\in\F_2((y))$, not all zero. Suppose that, for every integer $d\ge0$, the minimum of $\ord\alpha_k+2^kd$ over the $k$ with $\alpha_k\ne0$ is attained
+only once. Then $P$ is injective on $\F_2[[y]]$.
+\end{Lemma}
+
+\begin{proof}
+$P$ is additive. If $w\in\F_2[[y]]$ has the order $d\ge0$, the term of $P(w)$ of least order is not cancelled.
+\end{proof}
+
+Only finitely many $d$ have to be considered, namely those with $\ord\alpha_k+2^kd=\ord\alpha_l+2^ld$ for some $k\ne l$. Section~\ref{sec:auto} contains another criterion, which can be used for every~$\Pi_c$.
+
+\begin{Remark}\label{rem:system}
+Suppose that the $\Pi_c$ are injective on $\F_2[[y]]$. For $\rho=\rho_0+4\tau$ the law is equivalent to $\sum_i\bar\tau_iM_{c,i}=\Theta_c(\rho_0)$ for every~$c$. If the law holds for $\rho_*=\rho_0+4\tau^*$, this is $\sum_i\sigma_iM_{c,i}=0$ with $\sigma_i=\bar\tau_i+\bar\tau^*_i$. After multiplication
+by a common denominator, this is a system of linear equations over~$\F_2$ on the~$\sigma_i$, one for each power of~$y$.
+\end{Remark}
+
+\section{A finite automaton, and proof of Theorem \texorpdfstring{\ref{th:finite}}{1.2}}\label{sec:auto}
+
+We keep the notation of Section~\ref{sec:proof}. In this section $S^{[b]}$ is also used for series and rational functions in the variable~$y$:
+$S=(S^{[0]})^2+y\,(S^{[1]})^2$. As $\mathcal V$ is separable, $K$ is generated by $x^2$ over $\F_2(y)$, so $1,x^2,\dots,x^{2(T'-1)}$ is a basis of~$K$. Write $u\in K$ as $u=\sum_ic_ix^{2i}$ with $c_i\in\F_2(y)$. Then
+\begin{equation}\label{eq:u01}
+u=u_0^2+y\,u_1^2\qquad\text{with}\quad u_b=\sum_{0\le i<T'}c_i^{[b]}x^i\in K .
+\end{equation}
+
+\begin{Lemma}\label{lem:cartier}
+Let $u\in K$, $v\in\F_2(y)$ and $b\in\{0,1\}$. Then
+$$
+\bigl(\Tr(u\Lambda)+v\bigr)^{[b]}=\Tr(u_b\Lambda)+\bigl(v+\Tr(u\kappa)\bigr)^{[b]} .
+$$
+\end{Lemma}
+
+\begin{proof}
+By~\eqref{eq:Lambda} and~\eqref{eq:u01}, $\Tr(u\Lambda)=\Tr(u\Lambda^2)+\Tr(u\kappa)$ and $\Tr(u\Lambda^2)=\Tr(u_0\Lambda)^2+y\Tr(u_1\Lambda)^2$, where the two traces on the right-hand side belong to $\F_2((y))$.
+\end{proof}
+
+So the operators $[0]$ and $[1]$ act on the pairs $(u,v)\in K\times\F_2(y)$ by
+$$
+(u,v)\longmapsto\bigl(u_b,\ (v+\Tr(u\kappa))^{[b]}\bigr) .
+$$
+For $c\in\mathcal C$ let $\mathcal A_c$ be the set of the pairs which are obtained from $(m_c,\nu_c)$ by applying these two maps any number of times.
+
+\begin{Lemma}\label{lem:autofinite}
+The set $\mathcal A_c$ is finite.
+\end{Lemma}
+
+\begin{proof}
+We write the elements of $K$ in the basis $1,x,\dots,x^{T'-1}$. Let $q\in\F_2[y]$, $q\ne0$, be a common denominator of the coordinates of $m_c$, of~$\nu_c$, of the entries of the matrix that expresses the $x^j$ in the basis~$(x^{2i})$, and of the elements $\Tr(x^j\kappa)$. Let $(u,v)$ be a pair such that $q$ is a common
+denominator of $v$ and of the coordinates of~$u$. Then the $c_i$ in~\eqref{eq:u01} and $v+\Tr(u\kappa)$ have the denominator~$q^2$. As $(N/q^2)^{[b]}=N^{[b]}/q$, the images of $(u,v)$ have the same property. Moreover the degrees $d$ of the numerators over $q$ are replaced by at most
+$(d+d_0)/2$, where $d_0$ does not depend on $(u,v)$. So the degrees remain bounded.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{th:finite}}]
+Let $k_0$ be such that, for every $c\in\mathcal C$, all the elements of $\mathcal A_c$ are obtained from $(m_c,\nu_c)$ by at most $k_0$ applications of the two maps. Write $W_c=\sum_jW_{c,j}y^j=\Tr(m_c\Lambda)+\nu_c$, as in the proof of Proposition~\ref{prop:Theta}; so $W_{c,j}=1+D^{(c)}_j$. By Lemma~\ref{lem:cartier}, if we apply the maps for the digits $b_0,\dots,b_{k-1}$
+to $(m_c,\nu_c)$ and obtain $(u,v)$, then $\Tr(u\Lambda)+v=\sum_iW_{c,2^ki+j}\,y^i$ with $j=\sum_lb_l2^l$. In particular the constant term of this series is~$W_{c,j}$.
+
+Suppose that the law holds for $h\le n\le h+2^{k_0}T$. The gaps $s_c+Tj+1$ with $0\le j<2^{k_0}$ are less than $2^{k_0}T$, so $W_{c,j}=0$ for these~$j$. Hence the series given by every element of $\mathcal A_c$ has the constant term~$0$, since the element is obtained by at most $k_0$ steps. Let now $j\ge0$ be arbitrary, and choose $k$ with $j<2^k$. Then $W_{c,j}$ is the
+constant term of the series given by an element of~$\mathcal A_c$, and so it is~$0$. This gives $W_c=0$ for every~$c$, and the law holds by Proposition~\ref{prop:crit}. The converse is clear.
+\end{proof}
+
+\begin{Remark}
+In the examples the sets $\mathcal A_c$ are very small. For the Stern-like series, Section~\ref{sec:ex} gives $W_1=\Tr(\Lambda)/y+\nu_1$, and $\Theta_1(\rho)=0$ says that $\nu_1+\Tr(\kappa)/y=y\,\nu_1^2$. So the image of $(1/y,\nu_1)$ is $(0,0)$ for $b=0$ and $(1/y,\nu_1)$ for $b=1$, and $\mathcal A_1$ has two elements.
+\end{Remark}
+
+\section{A second example by hand: the Stern-like series}\label{sec:ex}
+
+We illustrate the case where $\bar\Gamma$ occurs in the equation of $\bar\Delta$ and $E\ge1$. Let $\rho=1-x^2-2x^3$. We prove again the law~\eqref{eq:sternlike}, which is~\cite[Thm.~1.2]{HanStern}.
+
+Here $r=1+x^2$ and $h=2$. By~\eqref{eq:A2}, with $c_1=0$, $1/G=1+x^2+2x^3+\cdots$, so $f_0=-1$, $u=-2$, $B=1+2x$, and
+$$
+A_0=1-3x^2+2x^3,\quad A_1=1+2x-x^2-4x^3,\quad A_2=-3x^4+2x^5,\quad A_3=-x^4-2x^5 .
+$$
+So $C=1+x^2$. The data $p=2$, $(k_0,k_1)=(0,2)$, $U_1=1$, $U_2=1+x^2$ satisfy~\eqref{eq:check}: we have $e_0=e_1=4$, $Q_0=Q_1=1$, $Q_2=1+x^2+x^4$, $Q_3=1+x^2$, $P_1=1$, $P_2=1+x^2$ and $a=Q_2+x^4P_1=1+x^2=r\,Q_1$. Hence $T=4$, $s_0=0$, $s_1=1$,
+the only gap class is $c=1$, and the gaps are the integers $\equiv2,3\pmod4$; so~\eqref{eq:law} is~\eqref{eq:sternlike}. Next, $E=1$, $m=2$, $T'=2$, $a_1=1+x$, and
+$$
+\mathcal V=(1+y)^2x^2+y\,(1+x),\qquad\mathcal V'=y .
+$$
+By Proposition~\ref{prop:value}, $\bar\Gamma(\xi)=y^{-2}+(1+\xi^2+\xi^4)\xi^{-4}$. As $(1+y)^4\xi^4=y^2(1+\xi)^2$, this is simply
+\begin{equation}\label{eq:ex:G}
+\bar\Gamma(\xi)=1+y^2 .
+\end{equation}
+
+\emph{The generating function.} We have $R_1=Q_3+aQ_1=0$, so $g_1=x^4$, $s_1=1$, $s'_1=0$, $\varepsilon_1=1$. In~\eqref{eq:w} only $n=4$ occurs, with $\varepsilon=1$; so $w_{1,0}=0$ and $w_{1,1}=x/y$.
+
+\emph{The equation of $\bar\Delta$.} The lift is given by $x^4\Gamma^2+(1+x^2)\Gamma-(1+x^2)=0$. Lemma~\ref{lem:S} gives, after a short computation (the command \texttt{sage m3certificate.sage example} prints the intermediate results of this section),
+\begin{align*}
+\kappa={}&\frac{(1+x+x^2)(1+x+x^3+x^4+x^5+x^6+x^8)}{(1+x)^8}
++\frac{(1+x+x^2)(1+x+x^3)(1+x^2+x^5)}{(1+x)^6}\,\bar\Gamma .
+\end{align*}
+Then the digits $0$ and $1$ give $I_1=1/x$ (as $(x^{-4}r)^{[0]}=(x^{-4}+x^{-2})^{[0]}=x^{-2}+x^{-1}$ and $(x^{-2}+x^{-1})^{[1]}=x^{-1}$) and
+$$
+J_1=\frac{1+x^2+x^3+x^4+x^5}{(1+x)^4}+\frac{x\,(1+x+x^2+x^3+x^5)}{(1+x)^4}\,\bar\Gamma .
+$$
+
+\emph{Conclusion.} We get $m_1=w_{1,1}I_1=1/y$, so $m_1^2=m_1/y$ and $\Pi_1(w)=w^2+w/y$, which passes the test of Lemma~\ref{lem:inj}: the orders $d-1$ and $2d$ are equal only for $d=-1$. The formula~\eqref{eq:Theta} is
+$$
+\Theta_1(\rho)=\frac{\nu_1}y+\nu_1^2+\frac{\Tr(\kappa)}{y^2},\qquad\nu_1=\frac{\Tr(xJ_1)}y+\frac1{1+y} .
+$$
+With~\eqref{eq:ex:G}, the traces of rational functions over the two roots of $\mathcal V$ give
+$$
+\begin{gathered}
+\Tr(xJ_1)=\frac{y\,(1+y+y^6)}{(1+y)^8},\qquad\nu_1=\frac{y^2\,(1+y+y^2+y^3+y^5)}{(1+y)^8},\\
+\Tr(\kappa)=\frac{y^3\,(1+y+y^2)(1+y+y^4)(1+y+y^2+y^3+y^5)}{(1+y)^{16}} .
+\end{gathered}
+$$
+With $q=1+y+y^2+y^3+y^5$, the sum $\Theta_1(\rho)$ is $yq\,(1+y)^{-16}$ times $(1+y)^8+y^3q+(1+y+y^2)(1+y+y^4)$. The last two terms are $y^3+y^4+y^5+y^6+y^8$ and $1+y^3+y^4+y^5+y^6$, with the sum $1+y^8=(1+y)^8$. So $\Theta_1(\rho)=0$, and the
+law~\eqref{eq:sternlike} holds.
+
+\section{Classes modulo \texorpdfstring{$4$}{4}}\label{sec:28}
+
+\subsection{The tables}
+Table~\ref{tab:base} contains $30$ polynomials~$\rho_*$, in $15$ families. The polynomials of a family have the same $r$ and the same series~$\bar\Phi$. So they have the same H-fraction, and by Theorem~\ref{th:main} the same polynomials $\Pi_c$ and the same elements~$M_{c,i}$.
+Table~\ref{tab:data} gives for each family the data of the H-fraction, the trace~$a$ and the integer~$E$, the degrees $d_c$ of~\eqref{eq:rel} for $c\in\mathcal C$, and the equations of Remark~\ref{rem:system} for $1\le i\le8$; each expression in the last column has to be zero in~$\F_2$.
+The $30$ polynomials are pairwise different modulo~$4$.
+
+\begin{table}[t]
+\centering\footnotesize\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{4pt}
+\begin{tabular}{c|l|l}
+family & $\vv(H_n(G))$, for every $n\ge1$ & polynomials $\rho_*$\\ \hline
+1 & $n-2+[\,n\equiv0,1\ (4)\,]$ & $1-x^2-2x^3$,\quad $1+2x+x^2+2x^4$,\\
+  & & $1+2x-x^2+2x^3+4(x^2+x^4+x^5+x^6)$,\quad $1+x^2+2x^4+4(x^3+x^5)$\\ \hline
+2 & $n-1+[\,n\equiv2\ (3)\,]$ & $1-x-2x^2$\\
+3 & the same & $1+2x^3+4(x^2+x^4)$,\quad $1+2x+2x^2+2x^3+4(x^2+x^5)$\\ \hline
+4 & $n-2+[\,n\equiv0,1\ (3)\,]$ & $1+2x+x^2+2x^3$,\quad $1-x^2+2x^4+4x^2$,\\
+  & & $1+x^2+2x^3+4x^6$,\quad $1+2x-x^2+2x^4+4(x^2+x^4+x^6)$\\
+5 & the same & $1+2x+x^2+2x^6+4(x^3+x^4)$\\ \hline
+6 & $n-1+[\,n\equiv2,3\ (4)\,]$ & $1+2x^4+4x$,\quad $1+2x+2x^2+2x^4+4(x^2+x^5)$\\
+7 & the same & $1-x+2x^2+2x^3+4(x^2+x^4)$\\ \hline
+8 & $n-2+[\,n\equiv0,1\ (6)\,]$ & $1+2x-x^2$,\quad $1+x^2+2x^3+2x^4+4(x+x^2+x^3+x^4+x^5)$,\\
+  & & $1-x^2+4(x^4+x^7)$,\quad $1+2x+x^2+2x^3+2x^4+4(x^5+x^7)$\\ \hline
+9 & $n-2+[\,n\equiv0,1\ (8)\,]$ & $1+x^2+2x^4+2x^5$,\quad $1+2x-x^2+2x^3+2x^5+4(x^2+x^3+x^4+x^7)$,\\
+  & & $1-x^2+2x^3+2x^5+4(x^5+x^{11})$,\\
+  & & $1+2x+x^2+2x^4+2x^5+4(x^3+x^5+x^6+x^7+x^{11})$\\ \hline
+10 & $n-1+[\,n\equiv3,4\ (6)\,]$ & $1+x+2x^2+2x^3$\\
+11 & the same & $1+x+2x^2+2x^4+2x^5$\\ \hline
+12 & $n-1+[\,n\equiv3\ (5)\,]$ & $1+2x+2x^3+4x^4$,\quad $1+2x^2+2x^3+4x^5$\\ \hline
+13 & $n-2+[\,n\equiv0,1,3\ (5)\,]$ & $1-x-x^2+2x^3+2x^4+4(x^2+x^3)$\\ \hline
+14 & $n-2+[\,n\equiv0,1,4,7\ (10)\,]$ & $1-x^2+2x^5$\\ \hline
+15 & $n-1+[\,n\equiv2,3,10,11\ (12)\,]$ & $1+2x+2x^2+2x^4+2x^6+2x^8+4x$
+\end{tabular}
+\medskip
+\caption{The $30$ polynomials $\rho_*$. For $h=2$ and $n=1$ the law is $\vv(H_1)=0$, which is true since $H_1(G)=1$.}\label{tab:base}
+\end{table}
+
+\begin{table}[t]
+\centering\footnotesize\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{3pt}
+\begin{tabular}{c|c|l|l|c|c|c|l}
+ & $h$ & $(k_0,\dots,k_{p-1})$ & $U_1,\dots,U_p$ & $a$ & $E$ & $d_c$ & equations for $\sigma_1,\dots,\sigma_8$\\ \hline
+1 & $2$ & $(0,2)$ & $1,\ 1+x^2$ & $1+x^2$ & $1$ & $1$ & $\sigma_2+\sigma_3+\sigma_6;\ \sigma_5+\sigma_8;\ \sigma_7$\\
+2 & $1$ & $(1,0)$ & $1+x,\ 1+x$ & $1+x^2$ & $0$ & $2$ & $\sigma_1+\sigma_2;\ \sigma_3;\ \sigma_4+\sigma_5;\ \sigma_6;\ \sigma_7;\ \sigma_8$\\
+3 & $1$ & $(1,0)$ & $1,\ 1$ & $1$ & $0$ & $2$ & $\sigma_1+\sigma_2;\ \sigma_4+\sigma_8;\ \sigma_5;\ \sigma_7$\\
+4 & $2$ & $(2)$ & $1+x^2$ & $1+x^2$ & $0$ & $2$ & $\sigma_2+\sigma_4;\ \sigma_5+\sigma_8;\ \sigma_6+\sigma_8;\ \sigma_7$\\
+5 & $2$ & $(2,2)$ & $1,\ 1+x^2$ & $1+x^2$ & $1$ & $2,2$ & $\sigma_2+\sigma_4;\ \sigma_3+\sigma_4+\sigma_8;\ \sigma_5+\sigma_8;\ \sigma_7$\\
+6 & $1$ & $(2,0)$ & $1,\ 1$ & $1$ & $2$ & $0$ & $\sigma_1+\sigma_2;\ \sigma_5$\\
+7 & $1$ & $(2,0)$ & $1+x,\ 1+x$ & $1+x^2$ & $1$ & $0$ & $\sigma_1+\sigma_2;\ \sigma_4+\sigma_5+\sigma_7;\ \sigma_6+\sigma_7;\ \sigma_8$\\
+8 & $2$ & $(0,0,0,2)$ & $1,\ 1,\ 1,\ 1+x^2$ & $1+x^2$ & $1$ & $2$ & $\sigma_3+\sigma_4+\sigma_8;\ \sigma_5+\sigma_8;\ \sigma_7$\\
+9 & $2$ & $(0,0,0,0,0,2)$ & $1+x,\ 1+x,\ 1,$ & $1+x^2$ & $1$ & $1$ & $\sigma_2+\sigma_4+\sigma_5+\sigma_6+\sigma_7$\\
+  & & & $1+x,\ 1+x,\ 1+x^2$ & & & & \\
+10 & $1$ & $(0,2,0,0)$ & $1+x$ (four times) & $1+x^4$ & $1$ & $2$ & $\sigma_1+\sigma_5+\sigma_7;\ \sigma_2+\sigma_3+\sigma_5;$\\
+  & & & & & & & $\sigma_4+\sigma_5+\sigma_7;\ \sigma_6+\sigma_7;\ \sigma_8$\\
+11 & $1$ & $(0,2,0,0)$ & $1,\ 1+x,\ 1,\ 1+x$ & $1+x^2$ & $1$ & $2$ & $\sigma_2+\sigma_5;\ \sigma_4+\sigma_5;\ \sigma_6;\ \sigma_7;\ \sigma_8$\\
+12 & $1$ & $(0,1,0,0)$ & $1+x,\ 1,\ 1+x,\ 1$ & $1+x^2$ & $0$ & $4$ & $\sigma_1+\sigma_2+\sigma_3+\sigma_6+\sigma_8;\ \sigma_4;\ \sigma_5;\ \sigma_7$\\
+13 & $2$ & $(1,2)$ & $1+x+x^2$ (twice) & $1+x^2+x^4$ & $0$ & $4,4$ & $\sigma_1+\sigma_3+\sigma_4+\sigma_8;\ \sigma_2+\sigma_3+\sigma_8;$\\
+  & & & & & & & $\sigma_5;\ \sigma_6;\ \sigma_7+\sigma_8$\\
+14 & $2$ & $(0,1,0,1,0,2)$ & $1+x,\ 1+x+x^2,\ 1,$ & $1+x^2$ & $1$ & $4,4,4$ & $\sigma_2+\sigma_4+\sigma_5+\sigma_8;\ \sigma_3+\sigma_4+\sigma_8;$\\
+  & & & $1+x+x^2,\ 1+x,\ 1+x^2$ & & & & $\sigma_6+\sigma_8;\ \sigma_7$\\
+15 & $1$ & $(2,0,0,0,0,0,2,0)$ & $1+x^2,\ 1$ (five times), & $1$ & $2$ & $0,0$ & $\sigma_1+\sigma_2;\ \sigma_7$\\
+  & & & $1+x^2,\ 1$ & & & &
+\end{tabular}
+\medskip
+\caption{The data of the $15$ families.}\label{tab:data}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{th:28}}]
+For each $\rho_*$ the following statements are verified in exact arithmetic, in the fields $\Q(x)$, $\F_2(x)$, $\F_2(y)$ and in the algebra~$K$: the relations~\eqref{eq:check} for the data of Table~\ref{tab:data}, so that these are the data of the H-fraction of~$\bar\Phi$; the conditions $k_j\le2$,
+$\deg a_1<T'$ and $\gcd(\mathcal V,\mathcal V')=1$ of~(H); the hypothesis of Lemma~\ref{lem:inj} for every~$\Pi_c$; and $\Theta_c(\rho_*)=0$ for every $c\in\mathcal C$. By Theorem~\ref{th:main}(ii) the law~\eqref{eq:law} holds for~$\rho_*$, and with the data of Table~\ref{tab:data} it is the law of Table~\ref{tab:base}. The elements
+$M_{c,i}$, $1\le i\le8$, are computed as in Theorem~\ref{th:main}(iii), and the linear system of Remark~\ref{rem:system}, for $\sigma_i=0$ when $i>8$, is brought to the reduced echelon form; this gives the last column of Table~\ref{tab:data}. This is done by the command \texttt{sage m3certificate.sage}, whose output is \texttt{m3certificate.out}. The program also verifies the law for the $\rho_*$ a second time, with Theorem~\ref{th:finite}; here $k_0\le5$. The computer is not needed for the polynomials $1+2x^3+4(x^2+x^4)$ and $1+2x^4+4x$ of families~$3$ and~$6$, by Theorem~\ref{th:N}, and the case $\rho_*=1-x^2-2x^3$ can be checked by hand, by Section~\ref{sec:ex}.
+\end{proof}
+
+\subsection{Examples}
+We give the first eight determinants for a few polynomials. In each case the law follows from Theorem~\ref{th:28}.
+
+\begin{Example}
+$\rho=1-2x+3x^2$. Here $\rho=\rho_*+4(-x+x^2)$ with $\rho_*=1+2x-x^2$ in family~$8$, so $\sigma_1=\sigma_2=1$ and the other $\sigma_i$ are~$0$. The equations of Table~\ref{tab:data} are satisfied, and $\vv(H_n(G))=n-2+[\,n\equiv0,1\pmod6\,]$ for every $n\ge1$. The determinants are
+$$
+1,\quad -3,\quad -2\cdot9,\quad 2^2\cdot27,\quad 2^3\cdot81,\quad 2^5\cdot243,\quad -2^6\cdot16767,\quad 2^6\cdot282123 .
+$$
+\end{Example}
+
+\begin{Example}
+$\rho=1-x+3x^2-2x^3+2x^4$, that is $\rho_*+4(-2x^3)$ with $\rho_*=1-x+3x^2+6x^3+2x^4$ in family~$13$; so all $\sigma_i$ are~$0$, and $\vv(H_n(G))=n-2+[\,n\equiv0,1,3\pmod5\,]$. The determinants are
+$$
+1,\quad 1,\quad -2^2,\quad -2^2\cdot3,\quad 2^4,\quad 2^5\cdot3,\quad -2^5\cdot21,\quad -2^7\cdot31 .
+$$
+\end{Example}
+
+\begin{Example}
+$\rho=1-x^2+2x^3-2x^5+4x^{11}$ is $\rho_*-8x^5$ with $\rho_*$ in family~$9$, so $\vv(H_n(G))=n-2+[\,n\equiv0,1\pmod8\,]$. The first determinants are small:
+$$
+1,\quad -1,\quad -2,\quad 2^2,\quad -2^3,\quad -2^4,\quad 2^5\cdot3,\quad -2^7 .
+$$
+\end{Example}
+
+\subsection{The classes of degree at most six}
+\begin{proof}[Proof of Theorem~\textup{\ref{th:class}}]
+Let $\rho_0$ represent one of the classes. By Lemma~\ref{lem:mahler}, the substitution $z=x^{2h}\bar\Phi$ transforms~\eqref{eq:quad} into $z^2+rz+x^{2h}C=0$. So $\bar\Phi$ is a rational function if and only if this equation has a solution in~$\F_2[x]$. This is the case for $24$ classes. Then the Hankel matrices of $\bar\Phi$ have
+bounded rank, say at most~$b$. An $l\times l$ matrix over~$R$ whose reduction modulo~$2$ has rank at most~$b$ has a determinant divisible by~$2^{l-b}$ (use the Smith normal form over the local ring~$R$). So $H_l(\Phi)\equiv0\pmod4$ for $l\ge b+2$, and the law~\eqref{eq:law} is false. In $67$ other classes one finds an exponent $k_j\ge3$; then $H_{s_j+2}(\Phi)\equiv0\pmod4$ by Lemma~\ref{lem:mod4}, and the law is false again. Both properties depend only on $\rho$ modulo~$4$. This gives~(c).
+
+In the other $165$ classes the H-fraction is purely periodic with $k_j\le2$; the period is proved with Lemma~\ref{lem:a}(a). In $16$ classes all the $k_j$ are~$0$, so every $H_l(\Phi)$ is odd, and (b) follows from Lemma~\ref{lem:grafts}. For the remaining $149$ classes consider the equations
+$D^{(c)}_i(\rho_0+4\tau)=1$ for the gap classes~$c$ and all~$i$ with $s_c+Ti\le200$. By Lemma~\ref{lem:tau}, they are linear equations over~$\F_2$ in the~$\bar\tau_i$. In $35$ classes they have no solution with $\deg\tau\le40$; this is~(d). In the other $114$ classes we take a solution~$\tau^*$ of least degree, which is at most~$40$. We verify~(H) and
+compute the sets $\mathcal A_c$ of Section~\ref{sec:auto} for $\rho_*=\rho_0+4\tau^*$ and the numbers $D^{(c)}_j(\rho_*)$ for $j<2^{k_0}$. They are all equal to~$1$, so the law holds for~$\rho_*$ by Theorem~\ref{th:finite}. This gives~(a). In all cases $k_0\le8$. The computation is done by the command
+\texttt{sage m3certificate.sage classify}, and its output \texttt{m3certificate\_classify.out} contains for each class its type, the data of the H-fraction, and~$\tau^*$ in the case~(a).
+\end{proof}
+
+The $114$ classes in~(a) belong to $61$ families in the sense of Table~\ref{tab:data}. The families $1$ to $14$ of the tables are among them; the class of family~$15$ has degree~$8$.
+
+\subsection{A class related to Stern's sequence}
+Let $\rho\equiv1+x+x^2\pmod4$; this is one of the four classes in~(a) with $r=1+x+x^2$. For $\rho=1+x+x^2$, $xG$ is the generating function of Stern's sequence $(s(n))_{n\ge0}$, and $H_n(G)=\det(s(i+j+1))_{0\le i,j\le n-1}$ is
+the shifted determinant of~\cite[Conj.~5.1]{HanStern}: it is conjectured there that $H_n(G)\ne0$ for every $n\ge1$ except $n=4$.
+
+\begin{Proposition}\label{prop:stern}
+Let $\rho=1+x+x^2+4\tau$ with $\tau=\sum_{i=1}^8\tau_ix^i\in x\Z[x]$. Then $\vv(H_n(G))=n-2$ if $n\ge2$ and $n\equiv2,3\pmod4$. The law
+\begin{equation}\label{eq:sternclass}
+\vv(H_n(G))=n-2+[\,n\equiv0,1\!\!\pmod4\,]\qquad(n\ge1)
+\end{equation}
+holds if and only if the four integers $\tau_2+\tau_6+\tau_8$, $\tau_3+\tau_6$, $\tau_5+\tau_6$ and $\tau_7+\tau_8$ are odd.
+\end{Proposition}
+
+\begin{proof}
+Here $h=2$, $p=2$, $(k_0,k_1)=(0,2)$, $U_1=1$, $U_2=1+x+x^2$, $a=1+x+x^2$, $T=4$ and $E=0$; the only gap class is $c=1$, and $d_1=3$. The relations~\eqref{eq:check}, the hypothesis~(H) and the hypothesis of Lemma~\ref{lem:inj} are verified as in the proof of Theorem~\ref{th:28}. The four conditions are the
+system $\sum_i\bar\tau_iM_{1,i}=\Theta_1(1+x+x^2)$ of Remark~\ref{rem:system}, for $i\le8$, computed by the command \texttt{sage m3certificate.sage stern}.
+\end{proof}
+
+For example, \eqref{eq:sternclass} holds for $\rho=1+x+x^2+4x^6+4x^7$. For Stern's sequence itself, $\tau=0$, the four conditions fail, and \eqref{eq:sternclass} is false; this agrees with the values $H_4(G)=0$ and $H_5(G)=2^5$ given in~\cite[Sect.~5]{HanStern}. So this sequence needs a finer
+analysis, which the present method does not give.
+
+\section{Remarks on the hypotheses}\label{sec:rem}
+
+(1) \emph{The conditions on $\mathcal V$.} By Lemma~\ref{lem:a}(a), $a=r\,Q_{p-1}$ and $k_{p-1}=2h-2$, so $\deg a\le\deg r+s_{p-1}=\deg r+T-2h+1$. For $h=2$ and for $r=1$ this gives $\deg a<T$, so the condition $\deg a_1<T'$ of~(H) is satisfied. It is a restriction only when $r=1+x$.
+
+(2) \emph{Periodicity.} The series $\bar\Phi$ is a rational function or, by~\eqref{eq:quad}, it is quadratic over~$\F_2(x)$. In the second case its H-fraction is ultimately periodic, by~\cite[Thm.~1.1(i)]{p94}. We have only treated the purely periodic case, which is the only one that occurs among the classes of Theorem~\ref{th:class} with all $k_j\le2$. In the ultimately periodic case
+the generating functions~\eqref{eq:genQ} have to be corrected by finitely many terms; we have not examined this case.
+
+(3) \emph{Large exponents.} If $k_j\ge3$ for some~$j$, then by Lemma~\ref{lem:mod4} the determinants $H_l(\Phi)$ with $s_j+2\le l\le s_j+k_j-1$ are divisible by~$4$, and the law~\eqref{eq:law} is false. This happens in Theorem~\ref{th:N} for $N\ge5$. To find the valuation at these indices one has to work modulo~$8$ at least.
+
+(4) \emph{The classes without solution.} Theorem~\ref{th:class} suggests that a class with $r\ne1+x+x^2$ which satisfies~(H) almost always contains a polynomial with the law~\eqref{eq:law}, and that a class with $r=1+x+x^2$ rarely does. We have no explanation for this.
+
+\section*{Use of AI}
+The questions studied in this paper were raised by the author.
+The AI assistant Claude (Anthropic) was used extensively, under the author's direction: to explore proof strategies, to find and to write
+first versions of the results and of their proofs, to write the programs, and to edit the text.
+
+\begin{thebibliography}{99}
+\bibitem{APWW} J.-P. Allouche, J. Peyri\`ere, Z.-X. Wen and Z.-Y. Wen,
+  \emph{Hankel determinants of the Thue--Morse sequence}, Ann. Inst. Fourier (Grenoble) \textbf{48} (1998), 1--27.
+
+\bibitem{AS03} J.-P. Allouche and J. Shallit, \emph{Automatic sequences. Theory, applications, generalizations}, Cambridge
+  University Press, Cambridge, 2003.
+
+\bibitem{Bad} D. Badziahin, \emph{Continued fractions of certain Mahler functions}, Acta Arith. \textbf{188} (2019),
+  no.~1, 53--81.
+
+\bibitem{Bu11} Y. Bugeaud, \emph{On the rational approximation to the Thue--Morse--Mahler numbers}, Ann. Inst. Fourier
+  (Grenoble) \textbf{61} (2011), no.~5, 2065--2076.
+
+\bibitem{BHWY} Y. Bugeaud, G.-N. Han, Z.-Y. Wen and J.-Y. Yao, \emph{Hankel determinants, Pad\'e approximations, and
+  irrationality exponents}, Int. Math. Res. Not. IMRN (2016), no.~5, 1467--1496.
+
+\bibitem{Carl64} L. Carlitz, \emph{A problem in partitions related to the Stirling numbers}, Bull. Amer. Math. Soc. \textbf{70}
+  (1964), 275--278.
+
+\bibitem{Coons13} M. Coons, \emph{On the rational approximation of the sum of the reciprocals of the Fermat numbers},
+  Ramanujan J. \textbf{30} (2013), no.~1, 39--65.
+
+\bibitem{FH15} H. Fu and G.-N. Han, \emph{On $t$-extensions of the Hankel determinants of certain automatic sequences}, Theoret.
+  Comput. Sci. \textbf{562} (2015), 46--56.
+
+\bibitem{p93} H. Fu and G.-N. Han, \emph{Computer assisted proof for Apwenian sequences}, in: Proceedings of the
+  2016 ACM International Symposium on Symbolic and Algebraic Computation (ISSAC), ACM, New York, 2016, 231--238.
+
+\bibitem{p113} Y.-J. Guo, G.-N. Han and W. Wu, \emph{Criteria for apwenian sequences},
+  Adv. Math. \textbf{389} (2021), Paper No. 107899, 37 pp.
+
+\bibitem{GWW} Y.-J. Guo, Z.-X. Wen and W. Wu, \emph{On the irrationality exponent of the regular paperfolding numbers},
+  Linear Algebra Appl. \textbf{446} (2014), 237--264.
+
+\bibitem{p84} G.-N. Han, \emph{Hankel determinant calculus for the Thue--Morse and related sequences},
+  J. Number Theory \textbf{147} (2015), 374--395.
+
+\bibitem{p94} G.-N. Han, \emph{Hankel continued fraction and its applications},
+  Adv. Math. \textbf{303} (2016), 295--321.
+
+\bibitem{HanMahler} G.-N. Han, \emph{Nonvanishing of the Hankel determinants of Mahler products}, preprint, 2026, 269~pp.
+
+\bibitem{HanStern} G.-N. Han, \emph{Nonvanishing of the Hankel determinants of Stern's diatomic sequence}, preprint,
+  \texttt{arXiv:2612.26228}, 2026.
+
+\bibitem{HW15} G.-N. Han and W. Wu, \emph{Evaluations of the Hankel determinants of a Thue--Morse-like sequence}, Int. J. Number
+  Theory \textbf{11} (2015), no.~6, 1887--1904.
+
+\bibitem{HuH19} Y. Hu and G.-N. Han, \emph{On the automaticity of the Hankel determinants of a family of automatic sequences},
+  Theoret. Comput. Sci. \textbf{795} (2019), 154--164.
+
+\bibitem{Kratt99} C. Krattenthaler, \emph{Advanced determinant calculus}, S\'em. Lothar. Combin. \textbf{42} (1999),
+  Art. B42q, 67 pp.
+
+\bibitem{Kratt05} C. Krattenthaler, \emph{Advanced determinant calculus: a complement}, Linear Algebra Appl. \textbf{411}
+  (2005), 68--166.
+
+\bibitem{Mahler29} K. Mahler, \emph{Arithmetische Eigenschaften der L\"osungen einer Klasse von Funktionalgleichungen},
+  Math. Ann. \textbf{101} (1929), no.~1, 342--366.
+
+\bibitem{Nish96} K. Nishioka, \emph{Mahler functions and transcendence}, Lecture Notes in Math., vol.~1631, Springer-Verlag,
+  Berlin, 1996.
+
+\bibitem{SU26} B. Sobolewski and M. Ulas, \emph{Hankel determinants of weighted binary sums of digits},
+  \texttt{arXiv:2607.09376}, 2026.
+
+\bibitem{Stern1858} M. Stern, \emph{Ueber eine zahlentheoretische Funktion}, J. Reine Angew. Math. \textbf{55} (1858),
+  193--220.
+\end{thebibliography}
+
+\end{document}

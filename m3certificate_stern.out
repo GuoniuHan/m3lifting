@@ -1,0 +1,9 @@
+rho = 1 + x + x^2 + 4 tau:  h = 2, (k_0, k_1) = (0, 2), U = [1, x^2 + x + 1], a = x^2 + x + 1, E = 0, T = 4, gap classes [1], d_c = [3]
+law (10.1): nu_2(H_n(G)) = n-2+[n mod 4 in {0,1}];  Lemma 5.1(a), (H), Lemma 7.3: OK
+Theta_1(1 + x + x^2) = (y + 1)^-24 * y^-6 * (y^10 + y^9 + y^8 + y^4 + y^2 + y + 1) * (y^10 + y^9 + y^8 + y^6 + y^2 + y + 1)
+the law holds for rho = 1 + x + x^2 + 4 tau, deg tau <= 8, iff (t_i = tau_i mod 2):
+    t2+t6+t8 = 1
+    t3+t6 = 1
+    t5+t6 = 1
+    t7+t8 = 1
+example 1 + x + x^2 + 4x^6 + 4x^7: the law holds (checked again by Theorem 1.2, (|A_c|, k_0) = {1: (5, 3)})
